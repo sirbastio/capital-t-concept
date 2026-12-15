@@ -119,7 +119,7 @@ a { color: inherit; }
 .mug-o::selection { color: transparent; background: transparent; }
 .mug picture, .mug img { user-select: none; -webkit-user-select: none; }
 .l-drink { font-size: calc(var(--hl) * 12.3); }
-.l-coffee { width: max-content; margin: calc(var(--hl) * -2) 0 0; font-size: calc(var(--hl) * 33); line-height: 0.92; letter-spacing: -0.045em; }
+.l-coffee { width: max-content; margin: calc(var(--hl) * -2) 0 0; font-size: calc(var(--hl) * 31.2); line-height: 0.92; letter-spacing: -0.045em; }
 .l-cowards { margin-top: calc(var(--hl) * 3.6); font-size: calc(var(--hl) * 12.3); text-align: right; }
 
 /* the mug is the "o": sized in em of the headline, so it stays locked into the word at every width */
@@ -210,8 +210,8 @@ a { color: inherit; }
   .shot-photo { object-position: 50% 50%; }
   .line { grid-column: 1; grid-row: 1; width: max-content; margin: calc(var(--u) * 10.7) 0 0 calc(var(--u) * 0.6); }
   .l-drink { font-size: calc(var(--u) * 6.667); padding-left: 0.03em; }
-  .l-coffee { margin: calc(var(--u) * -5.69) 0 0; font-size: calc(var(--u) * 21.53); line-height: 1; }
-  .l-cowards { margin-top: calc(var(--u) * -0.83); font-size: calc(var(--u) * 6.667); }
+  .l-coffee { margin: calc(var(--u) * -5.69) 0 0; font-size: calc(var(--u) * 20); line-height: 1; }
+  .l-cowards { margin-top: calc(var(--u) * 1.5); font-size: calc(var(--u) * 6.667); }
   .xoxo { grid-column: 1; grid-row: 2; margin: calc(var(--u) * -1.39) 0 0 calc(var(--u) * 1.11); font-size: clamp(24px, calc(var(--u) * 2.36), 34px); }
   .visit { display: flex; flex-direction: column; grid-column: 1; grid-row: 3; margin: calc(var(--u) * 1.9) 0 0 calc(var(--u) * 1.11); align-items: flex-start; gap: 4px; }
   .visit .rating, .visit .directions { margin-top: 0; }
@@ -225,24 +225,7 @@ a { color: inherit; }
   .walker { left: 32.6%; }
 }
 
-/* ───────── menus ───────── */
-.menu { list-style: none; border-top: 2px solid var(--green); }
-.menu li {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-  padding: 13px 0; border-bottom: 1px solid rgba(13, 77, 62, 0.18);
-  font-size: 18px; line-height: 1.2; font-weight: 500;
-}
-.menu li b { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--orange-text); }
-.menu li.combo span { font-weight: 700; }
-.menu li:not(.combo) + .combo { border-top: 2px solid var(--green); }
-.menu li.combo { background: linear-gradient(90deg, rgba(243, 157, 29, 0.13), rgba(243, 157, 29, 0) 85%); padding-left: 12px; margin-left: -12px; }
-.menu li.dog b { font-family: var(--hand); font-size: 22px; font-weight: 400; transform: rotate(-3deg); }
-.menu-tag {
-  font-family: var(--hand); font-size: 24px; line-height: 1; color: var(--orange-deep);
-  transform: rotate(-2deg); transform-origin: left; margin-bottom: 8px;
-}
-
-/* ───────── jaffles: heading, Instagram line, photo edge to edge, menu ───────── */
+/* ───────── jaffles: heading, Instagram line, photo edge to edge ───────── */
 .jaffles { display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--sec) var(--pad); }
 .jaf { display: contents; }
 .jaf-new { order: 1; margin-top: 14px; font-size: var(--body); line-height: 1.38; font-weight: 450; }
@@ -251,29 +234,24 @@ a { color: inherit; }
 .arr { display: inline-block; vertical-align: -0.08em; }
 .arr svg { display: block; width: 0.78em; height: 0.78em; }
 .arr--up svg { width: 0.85em; height: 0.85em; }
-.jaf-photo { order: 2; width: calc(100% + var(--pad) * 2); max-width: none; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin: 22px calc(var(--pad) * -1) 0; }
-.jaf .menu-tag { order: 3; margin-top: 30px; }
-.jaf .menu { order: 4; }
+.jaf-photo { order: 2; width: calc(100% + var(--pad) * 2); max-width: none; height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin: 22px calc(var(--pad) * -1) 0; }
 
+@container page (min-width: 560px) { .jaf-photo { aspect-ratio: 1 / 1; object-position: 50% 78%; } }
 @container page (min-width: 860px) {
   .jaffles {
-    grid-template-columns: minmax(300px, calc(var(--u) * 31.94)) minmax(0, 1fr); column-gap: calc(var(--u) * 4.17);
+    grid-template-columns: minmax(0, 1fr) calc(var(--u) * 46); column-gap: calc(var(--u) * 3); align-items: center;
     padding: calc(var(--u) * 7.78) 0 calc(var(--u) * 7.78) calc(var(--u) * 5.55);
   }
-  .jaf { display: flex; flex-direction: column; padding-top: calc(var(--u) * 0.4); }
-  .jaf h2 { font-size: clamp(68px, calc(var(--u) * 7.5), 108px); }
+  .jaf { display: flex; flex-direction: column; }
+  .jaf h2 { font-size: calc(var(--u) * 11.6); }
   .jaf-new { margin-top: calc(var(--u) * 2.36); font-size: clamp(18px, calc(var(--u) * 1.667), 24px); }
   .jaf-new a { display: inline; padding: 0; }
-  .jaf .menu-tag { margin-top: auto; padding-top: 30px; }
   /* bleeds off the right edge of the page, also when the page is wider than 1440 */
-  .jaf-photo { --sx: 56px; --sy: 0px; order: 0; align-self: stretch; height: auto; min-height: 100%; max-height: calc(var(--u) * 43.75); --bleed: max(0px, (100cqi - 1440px) / 2); width: calc(100% + var(--bleed)); margin: 0 calc(var(--bleed) * -1) 0 0; border-radius: var(--r) 0 0 var(--r); }
-}
-@container page (min-width: 860px) {
-  .menu li { font-size: clamp(17px, calc(var(--u) * 1.32), 19px); padding: clamp(9px, calc(var(--u) * 0.7), 10px) 0; gap: 24px; }
+  .jaf-photo { --sx: 56px; --sy: 0px; order: 0; aspect-ratio: auto; height: calc(var(--u) * 48); object-position: 50% 78%; --bleed: max(0px, (100cqi - 1440px) / 2); width: calc(100% + var(--bleed)); margin: 0 calc(var(--bleed) * -1) 0 0; border-radius: var(--r) 0 0 var(--r); }
 }
 
 /* ───────── coffee ───────── */
-/* narrow: heading, line, photo with the loyalty card tucked over its corner, one-column menu */
+/* narrow: heading, line, photo with the loyalty card tucked over its corner */
 .window { display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--sec) var(--pad); }
 .get { display: contents; }
 .beans, .jaf-new, .dogs-line, .gram-head p { text-wrap: balance; }
@@ -288,8 +266,6 @@ a { color: inherit; }
 }
 .cup-sticker img:first-child { width: 62%; height: auto; }
 .cup-sticker img:last-child { width: 80%; height: auto; }
-.get .menu-tag { order: 4; margin-top: 34px; }
-.get .menu { order: 5; }
 
 /* loyalty card: sized in em, so the whole card scales from its font-size */
 .card {
@@ -353,35 +329,25 @@ a { color: inherit; }
 .card.live .slot { cursor: pointer; }
 .card.live.won .slot, .card.live .slot[aria-pressed="true"] { cursor: default; }
 
-/* tablet: photo beside heading + card, the menu full width below in two columns */
+/* tablet: photo beside heading + card */
 @container page (min-width: 700px) {
-  .window { --gap: clamp(28px, 5cqi, 56px); grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); column-gap: var(--gap); grid-template-rows: auto auto 1fr auto auto; }
+  .window { --gap: clamp(28px, 5cqi, 56px); grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); column-gap: var(--gap); grid-template-rows: auto auto 1fr; }
   .cup { order: 0; grid-column: 1; grid-row: 1 / 4; align-self: start; margin-top: 0; }
   .get h2 { grid-column: 2; grid-row: 1; margin-top: clamp(4px, 2cqi, 28px); font-size: clamp(60px, 9.4cqi, 92px); }
   .beans { grid-column: 2; grid-row: 2; }
   .card { grid-column: 2; grid-row: 3; justify-self: start; align-self: end; margin: 22px 0 -20px calc(var(--gap) * -1 - 44px); font-size: clamp(14px, 2.1cqi, 16px); }
-  .get .menu-tag { grid-column: 1 / -1; grid-row: 4; margin-top: clamp(32px, 5cqi, 48px); }
-  .get .menu { grid-column: 1 / -1; grid-row: 5; }
-  .menu--two { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 5cqi, 56px); }
-  .menu li.dog { grid-column: 1 / -1; }
 }
-/* desktop: photo left; heading, line and two-column menu right; the card lies beside the heading */
+/* desktop: photo left; big heading, line and the loyalty card right, centred on the photo */
 @container page (min-width: 1040px) {
   .window {
     grid-template-columns: calc(var(--u) * 33.33) minmax(0, 1fr); column-gap: calc(var(--u) * 7.22);
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
     padding: calc(var(--u) * 7.78) calc(var(--u) * 5.28) calc(var(--u) * 7.78) calc(var(--u) * 5.55);
   }
-  .cup { grid-row: 1 / 5; }
-  .get h2 { margin-top: calc(var(--u) * 4.86); font-size: clamp(68px, calc(var(--u) * 6.39), 92px); line-height: 0.98; letter-spacing: -0.022em; }
-  .beans { margin-top: calc(var(--u) * 1.94); font-size: clamp(18px, calc(var(--u) * 1.667), 24px); }
-  .get .menu-tag { grid-column: 2; grid-row: 3; align-self: end; margin-top: 32px; }
-  .get .menu { grid-column: 2; grid-row: 4; }
-  .card {
-    position: absolute; grid-area: auto; right: calc(var(--u) * 6.5); top: calc(var(--u) * 13.6);
-    width: 18.75em; margin: 0; font-size: clamp(12px, calc(var(--u) * 1.11), 16px);
-    transform: rotate(4deg);
-  }
+  .cup { grid-row: 1 / 6; }
+  .get h2 { grid-row: 2; margin-top: 0; font-size: calc(var(--u) * 11.6); }
+  .beans { grid-row: 3; margin-top: calc(var(--u) * 1.94); font-size: clamp(18px, calc(var(--u) * 1.667), 24px); }
+  .card { grid-row: 4; margin: calc(var(--u) * 3) 0 0; font-size: clamp(15px, calc(var(--u) * 1.25), 18px); transform: rotate(-2deg); }
 }
 
 /* ───────── dogs ───────── */
@@ -510,18 +476,6 @@ a { color: inherit; }
 @keyframes slide-in { from { opacity: 0; transform: translate(var(--sx, 0px), var(--sy, 26px)); } }
 .r-in[data-r="slide"] { animation: slide-in 750ms var(--ease-out) 60ms backwards; }
 
-/* menus: each row is wiped in left to right, so its rule draws and the price lands last */
-@keyframes row-draw { from { clip-path: inset(0 100% 0 -12px); } to { clip-path: inset(0 0 0 -12px); } }
-@keyframes tick { from { opacity: 0; transform: translateY(6px); } }
-.r-in[data-r="menu"] li { animation: row-draw 460ms var(--ease-out) var(--t, 0ms) backwards; }
-.r-in[data-r="menu"] li b { animation: tick 240ms var(--ease-out) calc(var(--t, 0ms) + 240ms) backwards; }
-.menu li:nth-child(2) { --t: 50ms; }
-.menu li:nth-child(3) { --t: 95ms; }
-.menu li:nth-child(4) { --t: 135ms; }
-.menu li:nth-child(5) { --t: 190ms; }
-.menu li:nth-child(6) { --t: 235ms; }
-.menu li:nth-child(7) { --t: 290ms; }
-
 /* coffee: the photo settles, the loyalty card is dropped at its tilt, then the fourth stamp is inked */
 @keyframes settle { from { opacity: 0; transform: scale(0.965); } }
 .r-in[data-r="settle"] { animation: settle 650ms var(--ease-out) backwards; }
@@ -605,20 +559,15 @@ a { color: inherit; }
 .foot-links a, .gram h2 a, .jaf-new a, .logo { transition: opacity 160ms ease; }
 .foot-links a:active, .gram h2 a:active, .jaf-new a:active, .logo:active, .reviews:active { opacity: 0.6; }
 .card { transition: transform 300ms var(--ease-out); }
-.menu li:not(.combo) { transition: background-color 160ms ease, box-shadow 160ms ease; }
-.menu li b { display: inline-block; transform-origin: 100% 60%; transition: transform 180ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
   .directions:hover { background: #0A3F33; }
   .directions:hover span, .jaf-new a:hover span { transform: translate(2px, -2px); }
   .mug-photo { transition: transform 500ms var(--ease-out); }
   .l-coffee:hover .mug-photo { transform: rotate(-24deg); }
   .logo:hover { opacity: 0.75; }
-  .menu li:not(.combo):hover { background-color: rgba(243, 157, 29, 0.08); box-shadow: -12px 0 0 rgba(243, 157, 29, 0.08), 12px 0 0 rgba(243, 157, 29, 0.08); }
   .card:hover { transform: rotate(1.5deg) translateY(-3px); }
   .slot.next:hover { background: rgba(255, 255, 255, 0.6); }
   .card-reset:hover { opacity: 0.7; }
-  .menu li:hover b { transform: scale(1.14); }
-  .menu li.dog:hover b { transform: rotate(-3deg) scale(1.14); }
   .dogs h2:hover .dog-free { animation: wag 620ms ease-in-out; }
   .walker:hover img { animation: jump 460ms ease-out infinite; }
   .dog-o img { transition: transform 600ms var(--ease-out); }
@@ -645,5 +594,5 @@ a { color: inherit; }
   .r-wait[data-r="today"] .today span::after { opacity: 1; }
   [data-r], [data-r] *, [data-r] *::before, [data-r] *::after { animation: none !important; }
   .dog-free, .card-hint span { animation: none !important; }
-  .slot, .menu li b { transition: none; }
+  .slot { transition: none; }
 }
