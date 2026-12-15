@@ -81,7 +81,7 @@ a { color: inherit; }
   --walker: clamp(56px, 16cqi, 104px);
   --walk: calc(100cqi - var(--pad) * 2 - var(--walker));
 }
-.top { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 12px var(--pad) 0; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 12px var(--pad) 0; z-index: 1; }   /* above the hero, so the logo's tail is never covered */
 .logo { display: flex; align-items: center; min-height: 44px; flex: none; }
 .logo img { height: clamp(28px, calc(13.5cqi - 14.8px), 60px); width: auto; position: relative; top: clamp(3px, calc(var(--u) * 0.42), 6px); }
 .socials { display: flex; align-items: center; flex: none; }
@@ -93,6 +93,9 @@ a { color: inherit; }
 }
 .status .dot { position: relative; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--cream); opacity: .55; flex: none; }
 .status[data-open="true"] .dot { background: var(--toast); opacity: 1; }
+/* closed: a light cream pill, so the solid green one means open */
+.status[data-open="false"] { background: var(--cream); color: var(--green); }
+.status[data-open="false"] .dot { background: var(--green); opacity: 0.4; }
 .social {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
   width: 44px; height: 44px; border-radius: 50%; color: var(--green);
@@ -402,8 +405,12 @@ a { color: inherit; }
 /* ───────── visit: heading, photo, hours, address, button ───────── */
 .come { display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--sec) var(--pad); }
 .come-facts { display: contents; }
-.come-photo { order: 1; margin-top: 24px; aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; }
-.come-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.45); transform-origin: 78% 70%; }
+.come-photo { position: relative; order: 1; margin-top: 24px; aspect-ratio: 4 / 3; border-radius: var(--r); overflow: hidden; }
+/* framed so the shop sits near the middle with the whole blackboard on the pole in view */
+.come-photo img {
+  position: absolute; left: -13.3%; top: 73%; transform: translateY(-73%);
+  width: 140%; max-width: none; height: auto; aspect-ratio: 4 / 3; min-height: 115%; object-fit: cover; object-position: 33% 50%;
+}
 .hours { order: 2; list-style: none; margin-top: 26px; border-top: 2px solid var(--green); }
 .hours li {
   display: flex; justify-content: space-between; align-items: baseline;
@@ -427,7 +434,7 @@ a { color: inherit; }
   .hours li { font-size: clamp(18px, calc(var(--u) * 1.46), 21px); padding: 11px 0; }
   .addr { margin-top: calc(var(--u) * 1.94); font-size: clamp(20px, calc(var(--u) * 1.667), 24px); }
   .addr span { font-size: clamp(17px, calc(var(--u) * 1.32), 19px); }
-  .come-photo { order: 0; margin-top: 0; aspect-ratio: 760 / 576; min-height: 100%; }
+  .come-photo { order: 0; width: 100%; margin-top: 0; aspect-ratio: 760 / 576; min-height: 100%; }
   .come .acts { width: 100%; margin-top: max(28px, calc(var(--u) * 2.4)); }
   .come .directions { font-size: clamp(14px, calc(var(--u) * 1.42), 18px); }
 }

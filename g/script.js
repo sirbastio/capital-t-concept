@@ -192,3 +192,26 @@
     });
   });
 })();
+
+// The heart on "Leave a review" pulses three times whenever its button scrolls into view.
+// If it is already in view when the page opens, it waits for the hero's xoxo to finish.
+(function () {
+  if (!Element.prototype.animate || !('IntersectionObserver' in window)) return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  Array.prototype.forEach.call(document.querySelectorAll('.review'), function (button) {
+    var heart = button.querySelector('.heart'), timer = 0, pulse = null;
+    function beat() {
+      if ((calm && calm.matches) || (pulse && pulse.playState === 'running')) return;
+      pulse = heart.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.35)', offset: 0.35 },
+        { transform: 'scale(1)', offset: 0.8 },
+        { transform: 'scale(1)' }
+      ], { duration: 750, iterations: 3, easing: 'ease-in-out' });
+    }
+    new IntersectionObserver(function (entries) {
+      clearTimeout(timer);
+      if (entries[entries.length - 1].isIntersecting) timer = setTimeout(beat, Math.max(250, button.closest('.first') ? 3300 - performance.now() : 0));
+    }, { threshold: 0.99 }).observe(button);
+  });
+})();
