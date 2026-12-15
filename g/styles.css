@@ -29,7 +29,8 @@
   --orange-text: #BC580B;   /* small orange text on white, 4.6:1 */
   --orange-ink: #A34A08;    /* small orange text on the cream card, 4.7:1 */
   --crust: #652F09;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* presses and hovers: answers at once */
+  --ease-soft: cubic-bezier(0.3, 0.55, 0.2, 1);    /* arrivals: gets going gently, glides to a stop */
   --serif: "Fraunces", "Fraunces Fallback", Georgia, serif;
   --hand: "Gochi Hand", "Gochi Fallback", "Comic Sans MS", cursive;
 }
@@ -115,6 +116,11 @@ a { color: inherit; }
 .line > span { position: relative; width: max-content; }
 .l-drink, .l-cowards { z-index: 2; }
 .l-cowards { margin-left: auto; }
+/* a hand-drawn line under "less matcha.", with a flick back at the end */
+.scribble { position: absolute; overflow: visible; pointer-events: none; }
+.scribble path { fill: none; stroke: var(--orange-deep); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.underline { left: 0; top: 96%; width: 98%; height: 0.2em; }
+.underline path { stroke-width: 4; }
 .mug-o { position: absolute; inset: 0; overflow: hidden; font-size: 0.5em; line-height: 1.4; text-align: center; color: transparent; z-index: 1; cursor: pointer; }
 .mug-o::selection { color: transparent; background: transparent; }
 .mug picture, .mug img { user-select: none; -webkit-user-select: none; }
@@ -168,27 +174,25 @@ a { color: inherit; }
 /* the two mascots walk back and forth along the hero's bottom rule; the range is --walk */
 .walker { position: absolute; left: var(--pad); bottom: -1px; width: var(--walker); pointer-events: none; will-change: transform; }
 .first.offstage .walker, .first.offstage .walker img { animation-play-state: paused; }
-.walker img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: step 420ms ease-in-out infinite alternate; }
-.walker--toast { z-index: 2; animation: walk-toast 17s linear infinite; }
-.walker--cup { width: calc(var(--walker) * 0.915); z-index: 1; animation: walk-cup 21s linear -7s infinite; }
-.walker--cup img { animation-duration: 380ms; animation-delay: -190ms; }
-@keyframes step {
-  from { transform: translateY(0) rotate(-4deg); }
-  50%  { transform: translateY(-5%) rotate(0deg); }
-  to   { transform: translateY(0) rotate(4deg); }
-}
+.walker img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: sway 540ms ease-in-out infinite alternate, bob 270ms ease-out infinite alternate; }
+.walker--toast { z-index: 2; animation: walk-toast 21s linear infinite; }
+.walker--cup { width: calc(var(--walker) * 0.915); z-index: 1; animation: walk-cup 26s linear -8s infinite; }
+.walker--cup img { animation-duration: 490ms, 245ms; animation-delay: -245ms; }
+/* the sway swings side to side; the bob lifts at the middle of each swing */
+@keyframes sway { from { rotate: -3.5deg; } to { rotate: 3.5deg; } }
+@keyframes bob { from { translate: 0 0; } to { translate: 0 -4%; } }
 @keyframes walk-toast {
   0%   { transform: translateX(0) scaleX(1); }
-  46%  { transform: translateX(var(--walk)) scaleX(1); }
+  48%  { transform: translateX(var(--walk)) scaleX(1); animation-timing-function: ease-in-out; }
   50%  { transform: translateX(var(--walk)) scaleX(-1); }
-  96%  { transform: translateX(0) scaleX(-1); }
+  98%  { transform: translateX(0) scaleX(-1); animation-timing-function: ease-in-out; }
   100% { transform: translateX(0) scaleX(1); }
 }
 @keyframes walk-cup {
   0%   { transform: translateX(var(--walk)) scaleX(-1); }
-  46%  { transform: translateX(0) scaleX(-1); }
+  48%  { transform: translateX(0) scaleX(-1); animation-timing-function: ease-in-out; }
   50%  { transform: translateX(0) scaleX(1); }
-  96%  { transform: translateX(var(--walk)) scaleX(1); }
+  98%  { transform: translateX(var(--walk)) scaleX(1); animation-timing-function: ease-in-out; }
   100% { transform: translateX(var(--walk)) scaleX(-1); }
 }
 
@@ -440,82 +444,81 @@ a { color: inherit; }
 
 /* ───────── motion ───────── */
 @keyframes rise { from { opacity: 0; transform: translateY(var(--d, 14px)); } }
-@keyframes bloom { from { opacity: 0; transform: rotate(-32deg) scale(0.92); } }
+@keyframes settle-in { from { opacity: 0; transform: rotate(-18deg) scale(0.9); } to { opacity: 1; transform: rotate(-18deg) scale(1); } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes breathe { 50% { transform: scale(1.18); } }
 @keyframes ring { from { opacity: 0.55; transform: scale(1); } 50%, to { opacity: 0; transform: scale(2.7); } }
 
-/* first screen, on load */
-.l-coffee { animation: rise 700ms var(--ease-out) both; --d: 18px; }
-.l-drink { animation: rise 600ms var(--ease-out) 90ms both; --d: 10px; }
-.l-cowards { animation: rise 600ms var(--ease-out) 160ms both; --d: 10px; }
-.mug-photo { animation: bloom 900ms var(--ease-out) 220ms both; }
-.xoxo { animation: fade 500ms ease 420ms both; }
-.visit, .visit .rating, .visit .directions { animation: fade 500ms ease 520ms both; }
-.status[data-open="true"] .dot { animation: breathe 2.4s ease-out infinite; }
-.status[data-open="true"] .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--toast); animation: ring 2.4s ease-out infinite; }
+/* first screen, on load: read out in order, each line starting as the one before settles */
+.l-drink, .l-coffee { animation: rise 500ms var(--ease-soft) 50ms both; --d: 18px; }   /* together, as one phrase */
+/* the photo comes up with the words, but waits until it has loaded (the img's onload adds .in to the frame) */
+.shot { animation: rise 750ms var(--ease-soft) 50ms backwards paused; --d: 28px; }
+.shot.in { animation-play-state: running; }
+@media (scripting: none) { .shot { animation-play-state: running; } }
+.mug-photo { animation: settle-in 450ms var(--ease-soft) 350ms backwards; }   /* the gap waits, then the cup settles into it */
+.l-cowards, .xoxo, .visit .rating, .visit .directions { animation: rise 500ms var(--ease-soft) 650ms backwards; --d: 14px; }   /* the rest, together */
+@keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
+.underline path { animation: draw 400ms cubic-bezier(0.45, 0, 0.25, 1) 1100ms backwards; }   /* last, once everything is in */
+.status[data-open="true"] .dot { animation: breathe 3.2s ease-in-out infinite; }
+.status[data-open="true"] .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--toast); animation: ring 3.2s ease-out infinite; }
 
 /* Scroll reveals. Everything is visible by default: script.js adds .r-wait only to [data-r] pieces that
    are below the fold at load, then swaps it for .r-in as each one arrives (or has been scrolled past).
    The animations only fill backwards, so once they end the piece is back on its plain, resting styles. */
-.r-wait { opacity: 0; }
+.r-wait { opacity: 0; will-change: transform, opacity; }
 .r-wait[data-r="today"], .r-wait[data-r="hop"] { opacity: 1; }
 .r-wait[data-r="today"] .today span::after { opacity: 0; }
 
-/* section headings set in from behind their own baseline */
-@keyframes set-in {
-  from { opacity: 0; transform: translateY(0.28em); clip-path: inset(-0.1em -0.1em 100% -0.1em); }
-  30%  { opacity: 1; }
-  to   { transform: none; clip-path: inset(-0.1em -0.1em -0.3em -0.1em); }
-}
-.r-in[data-r="set"] { animation: set-in 650ms var(--ease-out) backwards; }
-.r-in[data-r="fade"] { animation: fade 450ms ease-out 140ms backwards; }
+/* section headings rise into place (transform + opacity only: a clip has to be repainted every frame on phones) */
+@keyframes set-in { from { opacity: 0; transform: translateY(0.3em); } }
+.r-in[data-r="set"] { animation: set-in 770ms var(--ease-soft) backwards; }
+.r-in[data-r="fade"] { animation: fade 630ms ease 180ms backwards; }
 
 /* jaffle photo slides in from the right (from below when stacked) */
 @keyframes slide-in { from { opacity: 0; transform: translate(var(--sx, 0px), var(--sy, 26px)); } }
-.r-in[data-r="slide"] { animation: slide-in 750ms var(--ease-out) 60ms backwards; }
+.r-in[data-r="slide"] { animation: slide-in 910ms var(--ease-soft) 40ms backwards; }
 
 /* coffee: the photo settles, the loyalty card is dropped at its tilt, then the fourth stamp is inked */
 @keyframes settle { from { opacity: 0; transform: scale(0.965); } }
-.r-in[data-r="settle"] { animation: settle 650ms var(--ease-out) backwards; }
+.r-in[data-r="settle"] { animation: settle 840ms var(--ease-soft) backwards; }
 @keyframes card-drop {
   from { opacity: 0; translate: 0 -26px; rotate: -7deg; scale: 1.07; }
   60%  { opacity: 1; }
 }
-.r-in[data-r="card"] { animation: card-drop 520ms cubic-bezier(0.3, 1.3, 0.5, 1) 180ms backwards; }
+.r-in[data-r="card"] { animation: card-drop 700ms cubic-bezier(0.35, 1.15, 0.5, 1) 210ms backwards; }
 @keyframes ink { from { opacity: 0; transform: scale(1.7) rotate(calc(var(--rot, 0deg) - 14deg)); } }
-.r-in[data-r="card"] .stamps li:nth-child(4) img { animation: ink 260ms var(--ease-out) 760ms backwards; }
+.r-in[data-r="card"] .stamps li:nth-child(4) img { animation: ink 340ms var(--ease-soft) 880ms backwards; }
 
 /* stamping the card (script.js adds .hit to the slot, .won to the card) */
 @keyframes press { 0% { transform: scale(0.8); } 55% { transform: scale(1.08); } 100% { transform: scale(1); } }
 @keyframes spread { from { opacity: 0.5; transform: scale(0.7); } to { opacity: 0; transform: scale(1.75); } }
 @keyframes beckon { from { opacity: 0.45; transform: scale(1); } 60%, to { opacity: 0; transform: scale(1.5); } }
 @keyframes nudge { 50% { transform: translateY(-3px); } }
-@keyframes flip { from { transform: rotateY(-180deg) scale(0.8); } 60% { transform: rotateY(0deg) scale(1.22); } to { transform: none; } }
+@keyframes flip { from { transform: rotateY(-180deg) scale(0.85); } }
 @keyframes burst {
   from { opacity: 1; transform: translate(0, 0) scale(0.3) rotate(0deg); }
   65%  { opacity: 1; }
   to   { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--pr)); }
 }
 @keyframes write { from { opacity: 0; transform: translateY(4px) rotate(-2deg); } }
-.slot.hit { animation: press 300ms var(--ease-out); }
-.slot.hit img { animation: ink 240ms var(--ease-out) backwards; }
-.slot.hit::before { animation: spread 420ms var(--ease-out); }
-.card.won .free { animation: flip 520ms var(--ease-out); }
-.card.won .ask-won { display: inline-block; animation: write 320ms var(--ease-out) 260ms backwards; }
-.card.won .card-reset { animation: fade 300ms ease 700ms backwards; }
-.card.won .pop { animation: burst 950ms var(--ease-out) 120ms both; }
+.slot.hit { animation: press 320ms ease-out; }
+.slot.hit img { animation: ink 270ms var(--ease-soft) backwards; }
+.slot.hit::before { animation: spread 520ms var(--ease-soft); }
+.card.won .free { animation: flip 700ms cubic-bezier(0.35, 1.3, 0.5, 1); }
+.card.won .ask-won { display: inline-block; animation: write 420ms var(--ease-soft) 240ms backwards; }
+.card.won .card-reset { animation: fade 210ms ease 490ms backwards; }
+.card.won .pop { animation: burst 1050ms var(--ease-soft) 100ms both; }
 .pop:nth-child(1) { --dx: -5.2em; --dy: -2.6em; --pr: -40deg; }
 .pop:nth-child(2) { --dx: -3.4em; --dy: -4.8em; --pr: 30deg; }
 .pop:nth-child(3) { --dx: -1.4em; --dy: -5.8em; --pr: -18deg; }
-.pop:nth-child(4) { --dx: 0.6em; --dy: -5.2em; --pr: 24deg; animation-delay: 160ms; }
+.pop:nth-child(4) { --dx: 0.6em; --dy: -5.2em; --pr: 24deg; animation-delay: 110ms; }
 .pop:nth-child(5) { --dx: 2.4em; --dy: -3.6em; --pr: 46deg; }
-.pop:nth-child(6) { --dx: 3em; --dy: -0.8em; --pr: -30deg; animation-delay: 180ms; }
-.pop:nth-child(7) { --dx: -4.4em; --dy: 0.4em; --pr: 20deg; animation-delay: 150ms; }
-.pop:nth-child(8) { --dx: 1.6em; --dy: 2.4em; --pr: -50deg; animation-delay: 200ms; }
+.pop:nth-child(6) { --dx: 3em; --dy: -0.8em; --pr: -30deg; animation-delay: 130ms; }
+.pop:nth-child(7) { --dx: -4.4em; --dy: 0.4em; --pr: 20deg; animation-delay: 100ms; }
+.pop:nth-child(8) { --dx: 1.6em; --dy: 2.4em; --pr: -50deg; animation-delay: 140ms; }
 
 /* small flavour */
-@keyframes wag { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-5deg); } 60% { transform: rotate(3.5deg); } 82% { transform: rotate(-1.5deg); } }
+@keyframes wag { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-4deg); } 68% { transform: rotate(2.5deg); } }
 @keyframes jump { 0%, 100% { transform: translateY(0) rotate(0deg); } 45% { transform: translateY(-16%) rotate(-5deg); } }
 .dog-free { display: inline-block; transform-origin: 10% 85%; }
 .mug { cursor: pointer; }
@@ -523,25 +526,31 @@ a { color: inherit; }
 
 /* dogs: the round photo rolls into its "o" spot, like the mug in the hero */
 @keyframes roll-in { from { opacity: 0; transform: translateX(-0.7em) rotate(-120deg); } 40% { opacity: 1; } }
-.r-in[data-r="dog"] > span:first-child { animation: rise 550ms var(--ease-out) backwards; --d: 12px; }
-.r-in[data-r="dog"] .dog-o { animation: roll-in 800ms var(--ease-out) 60ms backwards; }
-.r-in[data-r="dog"] .dog-free { animation: rise 550ms var(--ease-out) 240ms backwards, wag 620ms ease-in-out 820ms; --d: 12px; }
+.r-in[data-r="dog"] > span:first-child { animation: rise 770ms var(--ease-soft) backwards; --d: 12px; }
+.r-in[data-r="dog"] .dog-o { animation: roll-in 1050ms var(--ease-soft) 60ms backwards; }
+.r-in[data-r="dog"] .dog-free { animation: rise 770ms var(--ease-soft) 240ms backwards, wag 840ms ease-in-out 1050ms; --d: 12px; }
 
 /* instagram: the four tiles are dealt onto the page */
 @keyframes deal { from { opacity: 0; transform: translateY(28px) rotate(var(--tilt, 3deg)); } }
-.r-in[data-r="deal"] li { animation: deal 520ms var(--ease-out) backwards; }
-.r-in[data-r="deal"] li:nth-child(2) { animation-delay: 70ms; --tilt: -2.5deg; }
-.r-in[data-r="deal"] li:nth-child(3) { animation-delay: 125ms; --tilt: 2deg; }
-.r-in[data-r="deal"] li:nth-child(4) { animation-delay: 170ms; --tilt: -3.5deg; }
+.r-in[data-r="deal"] li { animation: deal 770ms var(--ease-soft) backwards; }
+.r-in[data-r="deal"] li:nth-child(2) { animation-delay: 80ms; --tilt: -2.5deg; }
+.r-in[data-r="deal"] li:nth-child(3) { animation-delay: 150ms; --tilt: 2deg; }
+.r-in[data-r="deal"] li:nth-child(4) { animation-delay: 210ms; --tilt: -3.5deg; }
 
 /* visit: only the hand-written "today" lands; hours, address and the button never wait */
 @keyframes land { from { opacity: 0; transform: scale(0.5) rotate(-16deg); } }
 .hours li.today span::after { display: inline-block; transform-origin: 0 60%; }
-.r-in[data-r="today"] .today span::after { animation: land 320ms cubic-bezier(0.3, 1.4, 0.5, 1) 200ms backwards; }
+.r-in[data-r="today"] .today span::after { animation: land 450ms cubic-bezier(0.35, 1.25, 0.5, 1) 210ms backwards; }
 
 /* footer: the mascots hop once */
-@keyframes hop { 0%, 100% { translate: 0 0; } 30% { translate: 0 -16px; } 55% { translate: 0 0; } 75% { translate: 0 -6px; } }
-.r-in[data-r="hop"] { animation: hop 760ms ease-out 150ms; }
+/* up slows towards the top, down speeds up: a real hop, with no stop in mid-air */
+@keyframes hop {
+  0%, 60% { translate: 0 0; animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); }
+  30% { translate: 0 -16px; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  80% { translate: 0 -5px; animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  100% { translate: 0 0; }
+}
+.r-in[data-r="hop"] { animation: hop 770ms 140ms; }
 
 /* one scroll-linked move: the street photo drifts inside its frame. Enhancement only, the rest state is the default */
 @supports (animation-timeline: view()) {
@@ -553,27 +562,27 @@ a { color: inherit; }
 
 /* press and hover */
 .directions span, .jaf-new a span { display: inline-block; transition: transform 200ms var(--ease-out); }
-.gram-row img { transition: transform 400ms var(--ease-out); }
+.gram-row img { transition: transform 600ms var(--ease-out); }
 .gram-row a:active img { transform: scale(0.97); }
 .foot-links a, .gram h2 a, .jaf-new a, .logo { transition: opacity 160ms ease; }
 .foot-links a:active, .gram h2 a:active, .jaf-new a:active, .logo:active, .reviews:active { opacity: 0.6; }
-.card { transition: transform 300ms var(--ease-out); }
+.card { transition: transform 500ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
   .directions:hover { background: #0A3F33; }
   .directions:hover span, .jaf-new a:hover span { transform: translate(2px, -2px); }
-  .mug-photo { transition: transform 500ms var(--ease-out); }
+  .mug-photo { transition: transform 800ms var(--ease-out); }
   .l-coffee:hover .mug-photo { transform: rotate(-24deg); }
   .logo:hover { opacity: 0.75; }
   .card:hover { transform: rotate(1.5deg) translateY(-3px); }
   .slot.next:hover { background: rgba(255, 255, 255, 0.6); }
   .card-reset:hover { opacity: 0.7; }
-  .dogs h2:hover .dog-free { animation: wag 620ms ease-in-out; }
-  .walker:hover img { animation: jump 460ms ease-out infinite; }
-  .dog-o img { transition: transform 600ms var(--ease-out); }
+  .dogs h2:hover .dog-free { animation: wag 1200ms ease-in-out; }
+  .walker:hover img { animation: jump 800ms ease-in-out infinite; }
+  .dog-o img { transition: transform 900ms var(--ease-out); }
   .dogs h2:hover .dog-o img { transform: scale(1.3) rotate(-2deg); }
   .gram-row a:hover img { transform: scale(1.04); }
   .gram h2 a:hover, .foot-links a:hover { opacity: 0.7; }
-  .foot-pair { transition: transform 300ms var(--ease-out); }
+  .foot-pair { transition: transform 500ms var(--ease-out); }
   .foot:hover .foot-pair { transform: translateY(-6px); }
 }
 :where(a):focus-visible { outline: 2px solid var(--orange-deep); outline-offset: 3px; border-radius: 6px; }
@@ -581,7 +590,7 @@ a { color: inherit; }
 .foot a:focus-visible { outline-color: var(--toast); }
 
 @media (prefers-reduced-motion: reduce) {
-  .l-coffee, .l-drink, .l-cowards, .mug-photo, .xoxo, .visit, .visit .rating, .visit .directions { animation-name: fade; animation-delay: 0ms; }
+  .shot, .l-coffee, .l-drink, .l-cowards, .mug-photo, .xoxo, .scribble path, .visit .rating, .visit .directions { animation-name: fade; animation-delay: 0ms; }
   .status[data-open="true"] .dot, .status[data-open="true"] .dot::after { animation: none; }
   .status[data-open="true"] .dot::after { opacity: 0; }
   .walker:hover img { animation: none; }

@@ -64,12 +64,24 @@
   var io = new IntersectionObserver(function (entries) {
     for (var i = 0; i < entries.length; i++) {
       if (!entries[i].isIntersecting) continue;
-      var el = entries[i].target;
-      io.unobserve(el);
-      el.classList.remove('r-wait');
-      el.classList.add('r-in');
+      io.unobserve(entries[i].target);
+      arrive(entries[i].target);
     }
   }, { rootMargin: '100000px 0px -64px 0px', threshold: 0 });
+
+  // a photo is loaded and decoded before it moves, so it never pops in or stutters halfway; 1.2s at most
+  function arrive(el) {
+    var done = false;
+    function go() {
+      if (done) return;
+      done = true;
+      requestAnimationFrame(function () { el.classList.remove('r-wait'); el.classList.add('r-in'); });
+    }
+    var imgs = el.tagName === 'IMG' ? [el] : Array.prototype.slice.call(el.querySelectorAll('img:not(.pop)'));
+    if (!imgs.length || !imgs[0].decode) return go();
+    Promise.all(imgs.map(function (im) { im.loading = 'eager'; return im.decode().catch(function () {}); })).then(go);
+    setTimeout(go, 800);
+  }
 
   // read every position first, then write the classes: one layout pass
   var h = window.innerHeight || document.documentElement.clientHeight;
@@ -101,7 +113,7 @@
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var count = card.querySelectorAll('.slot[aria-pressed="true"]').length;
 
-  function move(frames, ms) { if (!calm && card.animate) card.animate(frames, { duration: ms, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }); }
+  function move(frames, ms) { if (!calm && card.animate) card.animate(frames, { duration: ms, easing: 'linear' }); }
   function tell(text) { if (say) say.textContent = text; }
   // the orange outline sits on the next empty slot only
   function mark() { for (var i = 0; i < slots.length; i++) slots[i].classList.toggle('next', i === count); }
@@ -118,7 +130,7 @@
     void slot.offsetWidth; // restarts the stamp animation
     slot.classList.add('hit');
     mark();
-    move([{ rotate: '0deg' }, { rotate: '-1.8deg', translate: '0 2px' }, { rotate: '1.2deg' }, { rotate: '0deg' }], 340);
+    move([{ rotate: '0deg', translate: '0 0', easing: 'ease-out' }, { rotate: '-1.4deg', translate: '0 2px', easing: 'ease-in-out' }, { rotate: '0.7deg', translate: '0 0', easing: 'ease-in-out' }, { rotate: '0deg', translate: '0 0' }], 480);
     if (left > 0) {
       tell('Stamped. ' + left + ' to go.');
       if (hadFocus) slots[count].focus({ preventScroll: true });
@@ -128,8 +140,9 @@
     setTimeout(function () {
       card.classList.add('won');
       if (hadFocus && reset) reset.focus({ preventScroll: true });
-      move([{ translate: '0 0' }, { translate: '0 -14px' }, { translate: '0 0' }, { translate: '0 -5px' }, { translate: '0 0' }], 720);
-    }, 240);
+      var up = 'cubic-bezier(0.33, 0.67, 0.67, 1)', down = 'cubic-bezier(0.33, 0, 0.67, 0.33)';
+      move([{ translate: '0 0', easing: up }, { translate: '0 -14px', easing: down, offset: 0.32 }, { translate: '0 0', easing: up, offset: 0.64 }, { translate: '0 -4px', easing: down, offset: 0.82 }, { translate: '0 0' }], 800);
+    }, 400);
   }
   for (var i = 0; i < slots.length; i++) slots[i].addEventListener('click', stamp);
   if (reset) reset.addEventListener('click', function () {
@@ -154,7 +167,7 @@
   mug.addEventListener('click', function () {
     if (busy) return;
     busy = true;
-    var a = photo.animate([{ transform: 'rotate(-18deg)' }, { transform: 'rotate(342deg)' }], { duration: 800, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    var a = photo.animate([{ transform: 'rotate(-18deg)' }, { transform: 'rotate(342deg)' }], { duration: 1200, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' });
     a.onfinish = a.oncancel = function () { busy = false; };
   });
 })();
