@@ -167,8 +167,8 @@ a { color: inherit; }
 }
 .directions:active { transform: scale(0.97); }
 
-/* the one photo: Tim at the window. Wide and short when stacked, tall beside the headline when wide */
-.shot { order: 5; margin-top: 2px; aspect-ratio: 5 / 4; border-radius: var(--r); overflow: hidden; background: #2f4a43; }
+/* the one photo: Tim at the window. Square when stacked, tall beside the headline when wide */
+.shot { order: 5; margin-top: 2px; aspect-ratio: 1; border-radius: var(--r); overflow: hidden; background: #2f4a43; }
 .shot-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; }
 
 /* the two mascots walk back and forth along the hero's bottom rule; the range is --walk */
