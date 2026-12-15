@@ -26,7 +26,7 @@
     if (open) {
       label = 'Open now, till ' + clock(today[1]);
     } else if (onBreak(now)) {
-      label = 'Closed for Christmas, back Mon 4 Jan';
+      label = 'Closed, back Mon 4 Jan';
     } else if (today && h < today[0]) {
       label = 'Closed, opens ' + clock(today[0]);
     } else {
@@ -36,7 +36,7 @@
         var next = hoursFor(d);
         if (next) {
           var far = i > 6;
-          label = 'Closed, ' + (far ? 'back ' : 'opens ') + (i === 1 ? clock(next[0]) + ' tomorrow' : DAYS[d.getUTCDay()] + (far ? ' ' + d.getUTCDate() + ' Jan' : ' ' + clock(next[0])));
+          label = 'Closed, ' + (far ? 'back ' : 'opens ') + (i === 1 ? clock(next[0]) : DAYS[d.getUTCDay()] + (far ? ' ' + d.getUTCDate() + ' Jan' : ' ' + clock(next[0])));
           break;
         }
       }
@@ -169,5 +169,26 @@
     busy = true;
     var a = photo.animate([{ transform: 'rotate(-18deg)' }, { transform: 'rotate(342deg)' }], { duration: 1200, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' });
     a.onfinish = a.oncancel = function () { busy = false; };
+  });
+})();
+
+// Tap or click a mascot and it jumps. It plays on top of the walk, so the stride never resets.
+(function () {
+  if (!Element.prototype.animate) return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cast = document.querySelectorAll('.walker, .foot-pair');
+  Array.prototype.forEach.call(cast, function (who) {
+    var art = who.tagName === 'IMG' ? who : who.querySelector('img');
+    var jump = null;
+    who.addEventListener('click', function () {
+      if ((calm && calm.matches) || (jump && jump.playState === 'running')) return;
+      jump = art.animate([
+        { transform: 'none', easing: 'ease-out' },
+        { transform: 'scale(1.06, 0.9)', offset: 0.14, easing: 'cubic-bezier(0.2, 0.7, 0.4, 1)' },
+        { transform: 'translateY(' + (art === who ? '-16%' : '-34%') + ') rotate(' + (art === who ? -4 : -7) + 'deg)', offset: 0.48, easing: 'cubic-bezier(0.6, 0, 0.8, 0.4)' },
+        { transform: 'scale(1.05, 0.93)', offset: 0.82, easing: 'ease-out' },
+        { transform: 'none' }
+      ], { duration: 620 });
+    });
   });
 })();
