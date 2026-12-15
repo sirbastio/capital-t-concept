@@ -513,6 +513,12 @@
     Promise.race([first, new Promise((r) => setTimeout(r, 3000))]).then(() => { armed = true; kick(); });
     render();
     window.addEventListener('scroll', kick, { passive: true });
+    // past the intro (phones unpin the bar there, see styles.css)
+    const past = () => {
+      root.classList.toggle('is-beyond', window.scrollY > TOTAL);
+      root.classList.toggle('is-gone', window.scrollY > TOTAL + window.innerHeight);
+    };
+    window.addEventListener('scroll', past, { passive: true }); past();
     // iOS will not show seeks on a video that has never played: play and pause it once on the first touch
     window.addEventListener('touchstart', () => {
       const p = film.play();
