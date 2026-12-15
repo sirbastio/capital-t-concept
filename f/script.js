@@ -111,6 +111,9 @@
 
   let G = null;                                          // layout, recomputed on resize
   const stackedMQ = window.matchMedia('(max-width: 899px), (max-aspect-ratio: 1/1)');
+  // phones whose browser can hold the scene with scroll-driven CSS (see styles.css)
+  const holdMQ = window.matchMedia(CSS.supports('animation-timeline: scroll()') ? '(max-width: 899px)' : 'not all');
+  const EXT = 110;                                       // px of scene under each of Safari's bars
   function layout() {
     const vw = root.clientWidth, vh = window.innerHeight;
     tracks(vw);
@@ -135,7 +138,11 @@
     let key = cw * (window.devicePixelRatio || 1) <= 1800 ? '1440' : '2560';
     if (vw / vh <= 0.62) {
       // phone, portrait: the baked video covers the screen; the same framing is already inside it
-      const sp = Math.max(vw / PHONE.w, vh / PHONE.h);
+      // it also covers a strip above and below the screen: nothing is pinned on phones (see styles.css), so
+      // Safari shows the page through its status and address bars, and there the scene carries on
+      const ext = holdMQ.matches ? EXT : 0;
+      root.style.setProperty('--ext', ext + 'px');
+      const sp = Math.max(vw / PHONE.w, (vh + 2 * ext) / PHONE.h);
       pic = { w: PHONE.w * sp, h: PHONE.h * sp }; pic.x = (vw - pic.w) / 2; pic.y = (vh - pic.h) / 2;
       win = { x: pic.x + PHONE.fx * sp, y: pic.y + PHONE.fy * sp, w: PHONE.fw * sp, h: PHONE.fw * sp * FRAME.h / FRAME.w };
       const lw = PHONE.h * FRAME.w / FRAME.h;            // the frame at the end of the move: full height, centred on the mug

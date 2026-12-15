@@ -819,36 +819,34 @@ a { color: inherit; }
 }
 
 
-
-
-
-
-
-
-/* Phones: the bar is pinned through the intro, then rides off with the page. A bar pinned near the top makes
-   iPhone Safari paint its status and address bars solid instead of letting the page show through them.
-   Hours, address and Map are all in "come say hi". */
-@media (max-width: 899px) {
-  .is-beyond .bar { position: absolute; top: calc(var(--track) + 12px + env(safe-area-inset-top, 0px)); }
-}
-
-
-
-
-
-/* iPhone Safari paints its status and address bars solid while the page has a pinned scene, in the colour it
-   finds at the scene's edges when the page loads (it does not follow later changes). These two hairlines hand it
-   the opening shot's sky and road, so the street scene reads as full screen. */
-@media (max-width: 899px) {
-  .stage::before, .stage::after {
-    content: ""; position: absolute; left: 0; right: 0; height: 6px; z-index: 60; pointer-events: none;
+/* Phones: nothing is pinned. iPhone Safari paints its status and address bars solid while anything is fixed or
+   sticky, so the scene and the bar are ordinary layers that the scroll itself slides down, at the scroll's own
+   speed, through the intro: they look held in place, and the street runs behind Safari's bars. */
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 899px) {
+    .stage {
+      position: absolute; top: 0; left: 0;
+      /* the scene reaches under Safari's bars (script.js sizes it to): clip it there, not at the screen's edge */
+      overflow: visible; contain: layout; clip-path: inset(calc(-1 * var(--ext, 0px)) 0);
+      animation: hold linear both; animation-timeline: scroll(root); animation-range: 0px var(--track);
+    }
+    .bar {
+      position: absolute;
+      animation: hold linear both; animation-timeline: scroll(root); animation-range: 0px var(--track);
+    }
+    /* the counter at the end of the intro carries on under Safari's bars too */
+    .is-fill .stage::before {
+      content: ""; position: absolute; z-index: -1; left: 0; right: 0;
+      top: calc(-1 * var(--ext, 0px)); bottom: calc(-1 * var(--ext, 0px));
+      background:
+        url("images/wood-top.webp") calc(var(--endx, 0px) * -1) calc(var(--top-y) + var(--ext, 0px)) / var(--endw) auto no-repeat,
+        url("images/wood-tile.webp") calc(var(--endx, 0px) * -1) calc(var(--tile-y) + var(--ext, 0px)) / var(--endw) auto repeat-y;
+    }
+    /* above the top of the page (under the status bar before you scroll) Safari shows the page's own colour:
+       the opening shot's sky while the intro is on, the footer's green after */
+    html:not(.is-beyond) { background-color: rgb(184, 200, 226); }
+    /* once the scene has scrolled away, take it out of the picture */
+    .is-gone .stage { visibility: hidden; }
   }
-  .stage::before { top: 0; background: rgb(184, 200, 226); }
-  .stage::after { bottom: 0; background: rgb(70, 66, 62); }
-  .is-beyond .stage::before, .is-beyond .stage::after { content: none; }
-  /* once the scene has scrolled away, take it out of the picture: while it is there, even off screen,
-     Safari keeps its bars solid; without it the page shows through them, as on G */
-  .is-gone .stage { visibility: hidden; }
 }
-
-
+@keyframes hold { from { translate: 0 0; } to { translate: 0 var(--track); } }
