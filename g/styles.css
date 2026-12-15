@@ -83,7 +83,7 @@ a { color: inherit; }
 }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 12px var(--pad) 0; }
 .logo { display: flex; align-items: center; min-height: 44px; flex: none; }
-.logo img { height: clamp(26px, 8.6cqi, 50px); width: auto; }
+.logo img { height: clamp(28px, calc(13.5cqi - 14.8px), 60px); width: auto; position: relative; top: clamp(3px, calc(var(--u) * 0.42), 6px); }
 .socials { display: flex; align-items: center; flex: none; }
 .where { display: flex; align-items: center; min-width: 0; font-size: clamp(12px, 3.2cqi, 16px); font-weight: 500; letter-spacing: 0.005em; }
 .status {
@@ -101,6 +101,7 @@ a { color: inherit; }
 .socials { margin-inline: clamp(-10px, calc(14cqi - 55px), 0px); }   /* small phones: the icon keeps its 44px tap area but sits closer */
 .socials + .status { margin-left: clamp(0px, calc(4cqi - 12px), 8px); }
 @container page (max-width: 349px) { .where { font-size: 11.5px; } .status { gap: 0.4em; padding-inline: 0.6em 0.75em; } .socials + .status { margin-left: 6px; } }
+.social svg { display: block; width: clamp(24px, calc(5.7cqi + 5.7px), 31px); height: auto; }
 .social:hover { color: var(--orange-text); }
 .social:active { transform: scale(0.92); }
 
@@ -150,10 +151,12 @@ a { color: inherit; }
   transform: rotate(-3deg); transform-origin: left;
 }
 .xoxo .pen { height: 1.05em; margin-left: 1.3em; stroke: var(--orange-deep); }
-/* stacked: the reviews line sits above the photo, Get directions below it */
+/* stacked: the reviews line sits above the photo, the two buttons below it */
 .visit { display: contents; }
 .visit .rating { order: 4; margin-top: clamp(10px, 3cqi, 18px); }
-.visit .directions { order: 6; margin-top: clamp(18px, 5.5cqi, 30px); }
+.visit .acts { order: 6; margin-top: clamp(18px, 5.5cqi, 30px); }
+/* Get directions and Leave a review: always side by side, sharing the width */
+.acts { display: flex; gap: 10px; }
 .visit .rating { font-size: clamp(14.5px, 4.55cqi, 20px); color: var(--green); white-space: nowrap; }
 .visit .stars { color: var(--orange-deep); letter-spacing: 0.08em; margin-right: 0.2em; }
 .reviews {
@@ -163,9 +166,9 @@ a { color: inherit; }
 }
 .reviews:hover { color: var(--orange-text); text-decoration-color: currentColor; }
 .directions {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  width: min(100%, 440px); height: 54px; padding: 0 24px; border-radius: 999px;
-  background: var(--green); color: var(--white); font-weight: 700; font-size: 18px; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4em; flex: 1 1 0; min-width: 0;
+  height: 54px; padding: 0 6px; border-radius: 999px; white-space: nowrap;
+  background: var(--green); color: var(--white); font-weight: 700; font-size: clamp(14px, 4.25cqi, 18px); text-decoration: none;
   transition: transform 140ms var(--ease-out), background-color 200ms ease;
 }
 .directions:active { transform: scale(0.97); }
@@ -208,8 +211,8 @@ a { color: inherit; }
     --walker: calc(var(--u) * 8.2);
     --walk: calc(var(--u) * 59.3 - var(--walker));
   }
-  .top { padding: calc(var(--u) * 2.78) calc(var(--u) * 4.44) calc(var(--u) * 1.39); }
-  .logo img { height: clamp(44px, calc(var(--u) * 4.31), 62px); }
+  .top { padding: calc(var(--u) * 2.1) calc(var(--u) * 4.44) calc(var(--u) * 0.8); }
+  .logo img { height: clamp(56px, calc(var(--u) * 5.5), 80px); }
   .where, .socials { gap: calc(var(--u) * 0.8); }
   .where { font-size: clamp(15px, calc(var(--u) * 1.32), 19px); }
   .shot { order: 0; grid-column: 2; grid-row: 1 / 5; align-self: start; margin-top: 0; aspect-ratio: 404 / 718; }
@@ -220,15 +223,16 @@ a { color: inherit; }
   .l-cowards { margin-top: calc(var(--u) * 1.5); font-size: calc(var(--u) * 6.667); }
   .xoxo { grid-column: 1; grid-row: 2; margin: calc(var(--u) * -1.39) 0 0 calc(var(--u) * 1.11); font-size: clamp(24px, calc(var(--u) * 2.36), 34px); }
   .visit { display: flex; flex-direction: column; grid-column: 1; grid-row: 3; margin: calc(var(--u) * 1.9) 0 0 calc(var(--u) * 1.11); align-items: flex-start; gap: 4px; }
-  .visit .rating, .visit .directions { margin-top: 0; }
+  .visit .rating, .visit .acts { margin-top: 0; }
   .visit .rating { font-size: clamp(17px, calc(var(--u) * 1.25), 18px); }
-  .directions { width: auto; height: 48px; }
+  .directions { height: 48px; }
+  .visit .directions { flex: none; gap: 10px; padding: 0 clamp(16px, calc(var(--u) * 1.67), 24px); }
   .walker { left: calc(var(--u) * 5.55); }
 }
-/* hero, full desktop: the mascots walk beside the directions button instead of on their own strip */
-@container page (min-width: 1100px) {
-  .first { padding-bottom: calc(var(--u) * 3.26); --walk: calc(var(--u) * 25.8); }
-  .walker { left: 32.6%; }
+/* hero, full desktop: the mascots walk beside the two buttons instead of on their own strip */
+@container page (min-width: 1200px) {
+  .first { padding-bottom: calc(var(--u) * 3.26); --from: calc(var(--u) * 5.55 + 442px); --walk: calc(var(--u) * 66.6 - var(--from) - var(--walker)); }
+  .walker { left: var(--from); }
 }
 
 /* ───────── jaffles: heading, Instagram line, photo ───────── */
@@ -352,7 +356,8 @@ a { color: inherit; }
   .cup { grid-row: 1 / 6; }
   .get h2 { grid-row: 2; margin-top: 0; font-size: calc(var(--u) * 11.6); }
   .beans { grid-row: 3; margin-top: calc(var(--u) * 1.94); font-size: clamp(18px, calc(var(--u) * 1.667), 24px); }
-  .card { grid-row: 4; margin: calc(var(--u) * 3) 0 0; font-size: clamp(15px, calc(var(--u) * 1.25), 18px); transform: rotate(-2deg); }
+  .card { grid-row: 4; margin: calc(var(--u) * 2.5) 0 0; font-size: clamp(17px, calc(var(--u) * 1.6), 23px); transform: rotate(-2deg); }
+  .card-hint, .card-reset { font-size: clamp(17px, calc(var(--u) * 1.32), 19px); }
 }
 
 /* ───────── dogs ───────── */
@@ -408,7 +413,9 @@ a { color: inherit; }
 .hours li.today span::after { content: "today"; margin-left: 12px; font-family: var(--hand); font-size: 20px; color: var(--orange-text); }
 .addr { order: 3; margin-top: 24px; font-size: 22px; font-weight: 700; line-height: 1.3; }
 .addr span { display: block; font-size: 18px; font-weight: 450; }
-.come .directions { order: 4; margin-top: 24px; }
+.come .acts { order: 4; margin-top: 24px; }
+.review { background: var(--orange-deep); }
+.heart { display: block; flex: none; width: 1.08em; height: auto; }
 @container page (min-width: 860px) {
   .come {
     grid-template-columns: minmax(300px, calc(var(--u) * 30.56)) minmax(0, 1fr); column-gap: calc(var(--u) * 6.67);
@@ -420,9 +427,9 @@ a { color: inherit; }
   .hours li { font-size: clamp(18px, calc(var(--u) * 1.46), 21px); padding: 11px 0; }
   .addr { margin-top: calc(var(--u) * 1.94); font-size: clamp(20px, calc(var(--u) * 1.667), 24px); }
   .addr span { font-size: clamp(17px, calc(var(--u) * 1.32), 19px); }
-  .come .directions { margin-top: auto; }
   .come-photo { order: 0; margin-top: 0; aspect-ratio: 760 / 576; min-height: 100%; }
-  .come .directions { margin-top: max(28px, calc(var(--u) * 2.4)); }
+  .come .acts { width: 100%; margin-top: max(28px, calc(var(--u) * 2.4)); }
+  .come .directions { font-size: clamp(14px, calc(var(--u) * 1.42), 18px); }
 }
 
 /* ───────── footer ───────── */
@@ -457,7 +464,7 @@ a { color: inherit; }
 .shot.in { animation-play-state: running; }
 @media (scripting: none) { .shot { animation-play-state: running; } }
 .mug-photo { animation: settle-in 450ms var(--ease-soft) 350ms backwards; }   /* the gap waits, then the cup settles into it */
-.l-cowards, .xoxo, .visit .rating, .visit .directions { animation: rise 500ms var(--ease-soft) 650ms backwards; --d: 14px; }   /* the rest, together */
+.l-cowards, .xoxo, .visit .rating, .visit .acts { animation: rise 500ms var(--ease-soft) 650ms backwards; --d: 14px; }   /* the rest, together */
 @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
 .underline path { animation: draw 400ms cubic-bezier(0.45, 0, 0.25, 1) 1100ms backwards; }   /* last, once everything is in */
 .status[data-open="true"] .dot { animation: breathe 3.2s ease-in-out infinite; }
@@ -519,6 +526,7 @@ a { color: inherit; }
 .pop:nth-child(8) { --dx: 1.6em; --dy: 2.4em; --pr: -50deg; animation-delay: 140ms; }
 
 /* small flavour */
+@keyframes beat { 0%, 55%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 28% { transform: scale(1.04); } 40% { transform: scale(1.16); } }
 @keyframes wag { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-4deg); } 68% { transform: rotate(2.5deg); } }
 @keyframes jump { 0%, 100% { transform: translateY(0) rotate(0deg); } 45% { transform: translateY(-16%) rotate(-5deg); } }
 .dog-free { display: inline-block; transform-origin: 10% 85%; }
@@ -585,6 +593,8 @@ p .pen > g path:nth-of-type(3) { animation-delay: calc(var(--pen) + 1300ms); ani
 .card { transition: transform 500ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
   .directions:hover { background: #0A3F33; }
+  .review:hover { background: #C9630F; }
+  .review:hover .heart { animation: beat 900ms ease-in-out infinite; }
   .directions:hover span, .jaf-new a:hover span { transform: translate(2px, -2px); }
   .mug-photo { transition: transform 800ms var(--ease-out); }
   .l-coffee:hover .mug-photo { transform: rotate(-24deg); }
@@ -606,10 +616,10 @@ p .pen > g path:nth-of-type(3) { animation-delay: calc(var(--pen) + 1300ms); ani
 .foot a:focus-visible { outline-color: var(--toast); }
 
 @media (prefers-reduced-motion: reduce) {
-  .shot, .l-coffee, .l-drink, .l-cowards, .mug-photo, .xoxo, .scribble path, .visit .rating, .visit .directions { animation-name: fade; animation-delay: 0ms; }
+  .shot, .l-coffee, .l-drink, .l-cowards, .mug-photo, .xoxo, .scribble path, .visit .rating, .visit .acts { animation-name: fade; animation-delay: 0ms; }
   .status[data-open="true"] .dot, .status[data-open="true"] .dot::after { animation: none; }
   .status[data-open="true"] .dot::after { opacity: 0; }
-  .xoxo .pen path { animation: none; }
+  .xoxo .pen path, .review:hover .heart { animation: none; }
   .walker:hover img { animation: none; }
   .slot.next::before { animation: none; opacity: 0; }
   .walker, .walker img { animation: none; }
