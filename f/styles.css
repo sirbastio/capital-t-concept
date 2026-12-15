@@ -50,7 +50,9 @@
 
 * { box-sizing: border-box; }
 html {
-  -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--timber); }
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  /* wood, not flat tan, wherever the page shows behind the phone's status and address bars */
+  background: url("images/wood-tile.webp") 50% 0 / max(100%, 900px) auto repeat-y, var(--timber); }
 body {
   margin: 0;
   font-family: var(--text);
@@ -73,7 +75,7 @@ a { color: inherit; }
 /* ───────────── the bar: status, hours, where ───────────── */
 .bar {
   position: fixed; z-index: 50;
-  top: 16px; left: 50%;
+  top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%;
   transform: translateX(-50%);
   display: flex; align-items: center;
   height: 46px; padding: 0 6px 0 18px;
@@ -576,6 +578,7 @@ a { color: inherit; }
   position: relative; z-index: 2;
   background: #1d3a33 url("images/tiles.jpg") 50% 0 / cover no-repeat;
   color: var(--paper);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .front::before { content: ""; position: absolute; inset: 0; background: rgba(9, 38, 31, 0.66); }
 .front__ledge {
@@ -766,7 +769,7 @@ a { color: inherit; }
    what sits on top of the intro: the bar and Tim's line. */
 @media (max-width: 960px) { .bar__where { display: none; } }
 @media (max-width: 700px) {
-  .bar { top: 12px; height: 44px; padding: 0 6px 0 16px; font-size: 15px; max-width: calc(100vw - 12px); }
+  .bar { top: calc(12px + env(safe-area-inset-top, 0px)); height: 44px; padding: 0 6px 0 16px; font-size: 15px; max-width: calc(100vw - 12px); }
   .bar > * + * { margin-left: 10px; padding-left: 10px; }
   .bar__status { min-width: 0; }
   .bar__status [data-status-text] { overflow: hidden; text-overflow: ellipsis; }
