@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Capital T Espresso &amp; Eats · Coffee and jaffles, Newstead</title>
+<meta name="description" content="Hole-in-the-wall coffee window at 40 Waterloo St, Newstead. Neli Coffee beans, toasted jaffles, free puppuccinos. Open Mon–Fri 6am–1pm, Sat 6am–12pm.">
+<meta name="theme-color" content="#0D4D3E">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+<!-- the two fonts are fetched early; not when the page is opened from disk, where a preload is refused -->
+<script>if (location.protocol !== 'file:') for (const f of ['fraunces-latin-soft-wonk', 'hanken-grotesk-latin']) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = ''; l.href = 'fonts/' + f + '.woff2'; document.head.appendChild(l); }</script>
+<link rel="preload" as="image" href="images/shutter-lettered.jpg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Always there: status, hours, where. Regulars never need the film. -->
+<header class="bar" aria-label="Open now, hours and location">
+  <p class="bar__status" data-status><span class="dot" aria-hidden="true"></span><span data-status-text>Mon–Fri 6–1</span></p>
+  <p class="bar__hours">Mon–Fri 6–1 <span aria-hidden="true">·</span> Sat 6–12</p>
+  <p class="bar__where">40 Waterloo St, Newstead</p>
+  <nav class="bar__social" aria-label="Capital T on social media">
+    <a href="https://www.instagram.com/capitaltnewstead/" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.facebook.com/search/top?q=Capital%20T%20Newstead" target="_blank" rel="noopener" aria-label="Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M13.2 21V13.2h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2H7.6v3h2.6V21" stroke-linejoin="round"/></svg></a>
+  </nav>
+  <a class="bar__map" href="https://www.google.com/maps/search/?api=1&query=Capital+T+Espresso+%26+Eats+40+Waterloo+St+Newstead" target="_blank" rel="noopener">Map <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <a class="bar__skip" href="#jaffles" data-skip>Skip intro <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M8 3v10M3.8 8.8 8 13l4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+</header>
+
+<main>
+  <!-- 1 · The window opens: awning up, shutter up, in over the counter. A tall scroll track with one pinned stage. -->
+  <section class="intro" id="top" data-intro>
+    <div class="stage" data-stage>
+
+      <!-- one short video, scrubbed by scroll: the awning lifting, then the camera move (source picked by screen size in script.js) -->
+      <!-- on screens too narrow for the frame: the same shopfront, taller, behind it (src set in script.js) -->
+      <img class="plate" data-plate alt="" aria-hidden="true" decoding="async">
+      <video class="film" data-film muted playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+      <!-- sharp first frames of each part, shown while the picture is at rest (src set in script.js) -->
+      <img class="still" data-still-shut alt="The Capital T serving window at 40 Waterloo St, shut: pale cladding, a glass awning window, a green roller shutter and green herringbone tiles." decoding="sync">
+      <img class="still" data-still-open alt="" decoding="async">
+
+      <!-- the roller shutter (code): slats cut from one picture of the lettered door -->
+      <div class="shutter" data-shutter aria-hidden="true">
+        <div class="shutter__curtain" data-curtain></div>
+        <!-- the awning's gas struts, which sit in front of the shutter -->
+        <img class="shutter__struts" src="images/struts.webp" alt="">
+      </div>
+      <p class="sr-only" data-shutter-sr></p>
+
+      <!-- above the counter: the real top-down photo the film lands on -->
+      <div class="cam" data-cam aria-hidden="true">
+        <img class="cam__img" src="images/counter.webp" srcset="images/counter.webp 2560w, images/counter-2x.webp 3504w" sizes="140vw" alt="" decoding="async">
+        <div class="foam" data-foam>
+          <div class="foam__wobble">
+            <div class="foam__blob" data-blob></div>
+            <div class="foam__milk" data-milk>
+              <img class="foam__art" src="images/latte.webp" alt="" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tim's own line (his Instagram bio) once the camera pulls back -->
+      <div class="proof" data-proof>
+        <h1 class="proof__line">
+          <span class="sr-only">Capital T Espresso &amp; Eats. </span>
+          <span class="proof__row"><span class="proof__bit">Unreal coffee, </span><span class="proof__bit">bangin’ jaffles,</span></span>
+          <span class="proof__row">cookies &amp; stuff.</span>
+        </h1>
+        <p class="proof__by"><span class="proof__stars" aria-hidden="true">★★★★★</span> 5.0 from <a href="https://search.google.com/local/reviews?placeid=ChIJZxjpcEdZkWsRHI0slA0NUzw" target="_blank" rel="noopener">159+ Google reviews<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </div>
+
+      <p class="hint" data-hint>Scroll to open <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M8 3v10M3.8 8.8 8 13l4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></p>
+    </div>
+  </section>
+
+
+  <!-- The rest of the site is laid out on the same counter, further along -->
+  <div class="bench">
+
+  <!-- 2 · Jaffles -->
+  <section class="sec jaf" id="jaffles" aria-labelledby="jaf-h">
+    <div class="sec__words">
+      <h2 class="paint" id="jaf-h" data-r="paint">bangin’<br>jaffles.</h2>
+      <p class="slip" data-r="slip">New ones every week on <a href="https://www.instagram.com/capitaltnewstead/" target="_blank" rel="noopener">@capitaltnewstead <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a></p>
+    </div>
+    <article class="card card--paper jaf__menu" data-r="lay" aria-label="Jaffle menu">
+      <h3 class="card__tag">the classics</h3>
+      <ul class="rows">
+        <li><span>Ham, cheese + tomato chutney</span><b>$11</b></li>
+        <li><span>Baked beans + 4 cheeses</span><b>$11</b></li>
+        <li><span>Tinned spaghetti + 4 cheeses</span><b>$11</b></li>
+        <li><span>Vegemite, cheese + avo</span><b>$11</b></li>
+        <li class="rows__combo"><span>Coffee + jaffle</span><b>$18</b></li>
+        <li class="rows__combo"><span>Smoothie + jaffle</span><b>$20</b></li>
+      </ul>
+    </article>
+    <figure class="jaf__photo" data-r="slide">
+      <span class="gingham" aria-hidden="true"></span>
+      <span class="print"><picture><source type="image/avif" srcset="images/jaffle-box-480.avif 480w, images/jaffle-box-800.avif 800w, images/jaffle-box-1152.avif 1152w" sizes="(min-width: 900px) and (orientation: landscape) 43vw, (min-width: 700px) 600px, 86vw"><source type="image/webp" srcset="images/jaffle-box-480.webp 480w, images/jaffle-box-800.webp 800w, images/jaffle-box-1152.webp 1152w" sizes="(min-width: 900px) and (orientation: landscape) 43vw, (min-width: 700px) 600px, 86vw"><img class="print__img" src="images/jaffle-box-800.jpg" srcset="images/jaffle-box-480.jpg 480w, images/jaffle-box-800.jpg 800w, images/jaffle-box-1152.jpg 1152w" sizes="(min-width: 900px) and (orientation: landscape) 43vw, (min-width: 700px) 600px, 86vw" alt="A toasted jaffle cut in two, in its kraft box lined with red gingham paper" width="1152" height="864" decoding="async"></picture></span>
+    </figure>
+  </section>
+
+  <!-- 3 · Coffee -->
+  <section class="sec cof" id="coffee" aria-labelledby="cof-h">
+    <div class="sec__words">
+      <h2 class="paint" id="cof-h" data-r="paint">unreal<br>coffee.</h2>
+      <p class="slip" data-r="slip">Neli Coffee beans, made at the window.</p>
+    </div>
+    <article class="card card--paper cof__menu" data-r="lay" aria-label="Drinks menu">
+      <h3 class="card__tag">at the window</h3>
+      <ul class="rows">
+        <li><span>Coffee, hot</span><b>$5</b></li>
+        <li><span>Iced latte</span><b>$5.50</b></li>
+        <li><span>Cold foam</span><b>$6.50</b></li>
+        <li><span>Smoothie</span><b>$9</b></li>
+        <li><span>Hot chocolate</span><b>$5</b></li>
+        <li><span>Matcha, if you must</span><b>$6</b></li>
+        <li class="rows__dog"><span>Puppuccino, for the dog</span><b>free</b></li>
+      </ul>
+    </article>
+    <div class="loyalty" data-r="card" data-card role="group" aria-label="Loyalty card: collect six stamps, the 7th coffee is on Capital T">
+      <p class="loyalty__line">7th coffee’s on Capital T.</p>
+      <ol class="stamps">
+        <li><button type="button" class="slot" aria-pressed="true" aria-label="Stamp 1 of 6"><img src="images/mascot-toast-64.webp" srcset="images/mascot-toast-64.webp 64w, images/mascot-toast-128.webp 128w" sizes="44px" alt="" width="128" height="140" decoding="async"></button></li>
+        <li><button type="button" class="slot" aria-pressed="true" aria-label="Stamp 2 of 6"><img src="images/mascot-cup-64.webp" srcset="images/mascot-cup-64.webp 64w, images/mascot-cup-128.webp 128w" sizes="44px" alt="" width="128" height="144" decoding="async"></button></li>
+        <li><button type="button" class="slot" aria-pressed="true" aria-label="Stamp 3 of 6"><img src="images/mascot-toast-64.webp" srcset="images/mascot-toast-64.webp 64w, images/mascot-toast-128.webp 128w" sizes="44px" alt="" width="128" height="140" decoding="async"></button></li>
+        <li><button type="button" class="slot" aria-pressed="true" aria-label="Stamp 4 of 6"><img src="images/mascot-cup-64.webp" srcset="images/mascot-cup-64.webp 64w, images/mascot-cup-128.webp 128w" sizes="44px" alt="" width="128" height="144" decoding="async"></button></li>
+        <li><button type="button" class="slot" aria-pressed="false" aria-label="Stamp 5 of 6"><img src="images/mascot-toast-64.webp" srcset="images/mascot-toast-64.webp 64w, images/mascot-toast-128.webp 128w" sizes="44px" alt="" width="128" height="140" decoding="async"></button></li>
+        <li><button type="button" class="slot" aria-pressed="false" aria-label="Stamp 6 of 6"><img src="images/mascot-cup-64.webp" srcset="images/mascot-cup-64.webp 64w, images/mascot-cup-128.webp 128w" sizes="44px" alt="" width="128" height="144" decoding="async"></button></li>
+        <li class="free" aria-hidden="true"><span>free</span></li>
+      </ol>
+      <div class="loyalty__foot">
+        <p class="loyalty__ask"><span class="ask-idle">ask for the card at the window</span><span class="ask-won">this one’s on us. xoxo</span></p>
+        <p class="loyalty__hint" aria-hidden="true">tap to stamp <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M8 13V3M3.8 7.2 8 3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></p>
+        <button type="button" class="loyalty__reset" data-card-reset>start a new card</button>
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" data-card-say></p>
+      <span class="pops" aria-hidden="true"><img class="pop" src="images/mascot-toast-64.webp" alt="" width="64" height="70" decoding="async"><img class="pop" src="images/mascot-cup-64.webp" alt="" width="64" height="72" decoding="async"><img class="pop" src="images/mascot-toast-64.webp" alt="" width="64" height="70" decoding="async"><img class="pop" src="images/mascot-cup-64.webp" alt="" width="64" height="72" decoding="async"><img class="pop" src="images/mascot-toast-64.webp" alt="" width="64" height="70" decoding="async"><img class="pop" src="images/mascot-cup-64.webp" alt="" width="64" height="72" decoding="async"><img class="pop" src="images/mascot-toast-64.webp" alt="" width="64" height="70" decoding="async"><img class="pop" src="images/mascot-cup-64.webp" alt="" width="64" height="72" decoding="async"></span>
+    </div>
+    <img class="beans" data-r="scatter" src="images/beans.webp" alt="" width="900" height="685" decoding="async">
+  </section>
+
+  <!-- 4 · Dogs -->
+  <section class="sec dogs" aria-labelledby="dog-h">
+    <h2 class="dogs__h" id="dog-h" data-r="dog"><span class="paint dogs__a">dogs drink</span> <span class="coaster"><picture><source type="image/avif" srcset="images/dog-puppuccino-200.avif 200w, images/dog-puppuccino-400.avif 400w, images/dog-puppuccino-720.avif 720w" sizes="(min-width: 900px) and (orientation: landscape) 18vw, (min-width: 700px) 250px, 40vw"><source type="image/webp" srcset="images/dog-puppuccino-200.webp 200w, images/dog-puppuccino-400.webp 400w, images/dog-puppuccino-720.webp 720w" sizes="(min-width: 900px) and (orientation: landscape) 18vw, (min-width: 700px) 250px, 40vw"><img src="images/dog-puppuccino-400.jpg" srcset="images/dog-puppuccino-200.jpg 200w, images/dog-puppuccino-400.jpg 400w, images/dog-puppuccino-720.jpg 720w" sizes="(min-width: 900px) and (orientation: landscape) 18vw, (min-width: 700px) 250px, 40vw" alt="" width="1024" height="1024" decoding="async"></picture></span> <span class="dogs__free">free.</span></h2>
+    <p class="slip" data-r="slip">A treat for every dog. Puppuccinos too.</p>
+  </section>
+
+  <!-- 5 · Instagram -->
+  <section class="sec gram" aria-labelledby="ig-h">
+    <div class="sec__words">
+      <h2 class="paint gram__h" id="ig-h" data-r="paint"><a href="https://www.instagram.com/capitaltnewstead/" target="_blank" rel="noopener">@capitalt<wbr>newstead<span class="sr-only"> (opens in a new tab)</span></a></h2>
+    </div>
+    <ul class="prints" data-r="deal">
+      <li><a href="https://www.instagram.com/capitaltnewstead/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="images/ig-anti-matcha-club-240.avif 240w, images/ig-anti-matcha-club-360.avif 360w, images/ig-anti-matcha-club-518.avif 518w" sizes="(min-width: 900px) and (orientation: landscape) 16vw, (min-width: 700px) 230px, 38vw"><source type="image/webp" srcset="images/ig-anti-matcha-club-240.webp 240w, images/ig-anti-matcha-club-360.webp 360w, images/ig-anti-matcha-club-518.webp 518w" sizes="(min-width: 900px) and (orientation: landscape) 16vw, (min-width: 700px) 230px, 38vw"><img src="images/ig-anti-matcha-club-360.jpg" srcset="images/ig-anti-matcha-club-240.jpg 240w, images/ig-anti-matcha-club-360.jpg 360w, images/ig-anti-matcha-club-518.jpg 518w" sizes="(min-width: 900px) and (orientation: landscape) 16vw, (min-width: 700px) 230px, 38vw" alt="Instagram post: Anti Matcha Matcha Club" width="518" height="640" decoding="async"></picture><span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="https://www.instagram.com/capitaltnewstead/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="images/ig-i-hate-matcha-tee-240.avif 240w, images/ig-i-hate-matcha-tee-360.avif 360w, images/ig-i-hate-matcha-tee-518.avif 518w" sizes="(min-width: 900px) and (orientation: landscape) 16vw, (min-width: 700px) 230px, 38vw"><source type="image/webp" srcset="images/ig-i-hate-matcha-tee-240.webp 240w, images/ig-i-hate-matcha-tee-360.webp 360w, images/ig-i-hate-matcha-tee-518.webp 518w" sizes="(min-width: 900px) and (orientation: landscape) 16vw, (min-width: 700px) 230px, 38vw"><img class="is-tee" src="images/ig-i-hate-matcha-tee-360.jpg" srcset="images/ig-i-hate-matcha-tee-240.jpg 240w, images/ig-i-hate-matcha-tee-360.jpg 360w, images/ig-i-hate-matcha-tee-518.jpg 518w" sizes="(min-width: 900px) and (orientation: landscape) 16vw, (min-width: 700px) 230px, 38vw" alt="Instagram post: the I HATE MATCHA tee" width="518" height="640" decoding="async"></picture><span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="https://www.instagram.com/capitaltnewstead/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="images/ig-fancy-pants-jaffles-xmas-240.avif 240w, images/ig-fancy-pants-jaffles-xmas-360.avif 360w, images/ig-fancy-pants-jaffles-xmas-518.avif 518w" sizes="(min-width: 900px) and (orientation: landscape) 16vw, (min-width: 700px) 230px, 38vw"><source type="image/webp" srcset="images/ig-fancy-pants-jaffles-xmas-240.webp 240w, images/ig-fancy-pants-jaffles-xmas-360.webp 360w, images/ig-fancy-pants-jaffles-xmas-518.webp 518w" sizes="(min-width: 900px) and (orientation: landscape) 16vw, (min-width: 700px) 230px, 38vw"><img class="is-jaf" src="images/ig-fancy-pants-jaffles-xmas-360.jpg" srcset="images/ig-fancy-pants-jaffles-xmas-240.jpg 240w, images/ig-fancy-pants-jaffles-xmas-360.jpg 360w, images/ig-fancy-pants-jaffles-xmas-518.jpg 518w" sizes="(min-width: 900px) and (orientation: landscape) 16vw, (min-width: 700px) 230px, 38vw" alt="Instagram post: this week’s fancy pants jaffles" width="518" height="640" decoding="async"></picture><span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="https://www.instagram.com/capitaltnewstead/" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="images/ig-reel-tim-knife-240.avif 240w, images/ig-reel-tim-knife-360.avif 360w" sizes="(min-width: 900px) and (orientation: landscape) 16vw, (min-width: 700px) 230px, 38vw"><source type="image/webp" srcset="images/ig-reel-tim-knife-240.webp 240w, images/ig-reel-tim-knife-360.webp 360w" sizes="(min-width: 900px) and (orientation: landscape) 16vw, (min-width: 700px) 230px, 38vw"><img class="is-reel" src="images/ig-reel-tim-knife-360.jpg" srcset="images/ig-reel-tim-knife-240.jpg 240w, images/ig-reel-tim-knife-360.jpg 360w" sizes="(min-width: 900px) and (orientation: landscape) 16vw, (min-width: 700px) 230px, 38vw" alt="Instagram reel: Tim with a big knife" width="360" height="640" decoding="async"></picture><span class="sr-only"> (opens in a new tab)</span></a></li>
+    </ul>
+  </section>
+
+  <!-- 6 · Visit -->
+  <section class="sec come" id="visit" aria-labelledby="hi-h">
+    <div class="sec__words">
+      <h2 class="paint" id="hi-h" data-r="paint">come<br>say hi.</h2>
+    </div>
+    <article class="card card--paper come__card" data-r="today" aria-label="Hours and address">
+      <ul class="hours">
+        <li data-days="12345"><span>Mon–Fri</span><b>6am–1pm</b></li>
+        <li data-days="6"><span>Sat</span><b>6am–12pm</b></li>
+        <li data-days="0"><span>Sun</span><b>closed</b></li>
+      </ul>
+      <p class="addr">40 Waterloo St, Newstead<span>Free street parking</span></p>
+      <a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Capital+T+Espresso+%26+Eats%2C+40+Waterloo+St%2C+Newstead+QLD+4006" target="_blank" rel="noopener">Get directions <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a>
+    </article>
+    <figure class="come__photo" data-r="drop">
+      <span class="print"><picture><source type="image/avif" srcset="images/street-wide-640.avif 640w, images/street-wide-1000.avif 1000w, images/street-wide-1200.avif 1200w, images/street-wide-1600.avif 1600w" sizes="(min-width: 900px) and (orientation: landscape) 42vw, (min-width: 700px) 600px, 86vw"><source type="image/webp" srcset="images/street-wide-640.webp 640w, images/street-wide-1000.webp 1000w, images/street-wide-1200.webp 1200w, images/street-wide-1600.webp 1600w" sizes="(min-width: 900px) and (orientation: landscape) 42vw, (min-width: 700px) 600px, 86vw"><img class="print__img" src="images/street-wide-1000.jpg" srcset="images/street-wide-640.jpg 640w, images/street-wide-1000.jpg 1000w, images/street-wide-1200.jpg 1200w, images/street-wide-1600.jpg 1600w" sizes="(min-width: 900px) and (orientation: landscape) 42vw, (min-width: 700px) 600px, 86vw" alt="The Capital T window on Waterloo St, seen from the footpath" width="1600" height="1200" decoding="async"></picture></span>
+      <span class="tape" aria-hidden="true"></span>
+    </figure>
+  </section>
+
+  </div>
+</main>
+
+<!-- the front of the counter -->
+<footer class="front">
+  <div class="front__ledge" aria-hidden="true"></div>
+  <div class="front__in">
+    <img class="front__logo" src="images/wordmark-cream-480.png" srcset="images/wordmark-cream-240.png 240w, images/wordmark-cream-480.png 480w" sizes="220px" alt="Capital T Espresso &amp; Eats" width="910" height="283" decoding="async">
+    <p class="front__xoxo">xoxo</p>
+    <nav class="front__links" aria-label="Social links"><a href="https://www.instagram.com/capitaltnewstead/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.facebook.com/search/top?q=Capital%20T%20Newstead" target="_blank" rel="noopener">Facebook<span class="sr-only"> (opens in a new tab)</span></a></nav>
+    <img class="front__pair" data-r="hop" src="images/mascots-pair-230.webp" srcset="images/mascots-pair-230.webp 230w, images/mascots-pair-460.webp 460w" sizes="170px" alt="" aria-hidden="true" width="460" height="258" decoding="async">
+  </div>
+</footer>
+
+<!-- milk edge: the latte art wobbles like poured foam, then settles -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="milk" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.011 0.014" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" data-disp/>
+  </filter>
+</svg>
+
+<script src="script.js"></script>
+</body>
+</html>

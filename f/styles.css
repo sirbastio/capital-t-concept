@@ -1,0 +1,811 @@
+/* F · The Window Opens — Capital T Espresso & Eats (private concept draft) */
+
+/* Fonts are self-hosted, Latin subsets. Fraunces keeps its weight and optical-size axes, with softness fixed at 100
+   and the wonky forms on; the italic holds only the two letters of "xoxo". */
+@font-face {
+  font-family: "Fraunces"; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url("fonts/fraunces-latin-soft-wonk.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces"; font-style: italic; font-weight: 400 900; font-display: swap;
+  src: url("fonts/fraunces-italic-xo.woff2") format("woff2");
+  unicode-range: U+6F, U+78;
+}
+@font-face {
+  font-family: "Hanken Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("fonts/hanken-grotesk-latin.woff2") format("woff2");
+}
+
+:root {
+  --green: #0d4d3e;        /* the wordmark */
+  --green-deep: #0a3a2f;
+  --shutter: #1f3d31;      /* the roller door, sampled */
+  --paper: #f4eedf;
+  --milk: #f7eddc;
+  --timber: #c48a47;       /* counter, sampled */
+  /* titles on the timber are the wordmark green, with a soft cream light round them (the user's pick, exact values) */
+  --title-shade: 0 0 14px rgba(255, 248, 236, 0.55), 0 1px 0 rgba(255, 248, 236, 0.6);
+  --toast: #feea73;
+  --crust: #652f09;
+  --orange-big: #c95f0c;   /* large orange lettering on paper, 3.7:1 */
+  --orange-text: #bc580b;  /* orange on paper: prices, the FREE stamp */
+  --orange-ink: #a34a08;   /* small orange on paper, 5:1 */
+  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32  0 0 0 0 .22  0 0 0 0 .08  0 0 0 .11 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+  --open: #2e9e6b;
+  --shut: #c8323a;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --vh: 100vh;             /* replaced with px by script.js */
+  --track: 4600px;         /* scroll length of the intro, set by script.js */
+  --endw: 100vw;           /* width of the counter photo once pulled back */
+  --mugx: 29.5vw;
+  --mugy: 34vw;
+  --endoff: 6.8vw;
+
+  --display: "Fraunces", "Cooper Black", Georgia, serif;
+  --text: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--timber); }
+body {
+  margin: 0;
+  font-family: var(--text);
+  color: var(--green);
+  background: var(--timber);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img { display: block; max-width: none; }
+p, h1, h2, h3, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.defs { position: absolute; }
+
+/* ───────────── the bar: status, hours, where ───────────── */
+.bar {
+  position: fixed; z-index: 50;
+  top: 16px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; align-items: center;
+  height: 46px; padding: 0 6px 0 18px;
+  border-radius: 23px;
+  background: var(--paper);
+  color: var(--green);
+  font: 600 14px/1 var(--text);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  box-shadow: 0 1px 1px rgba(40, 20, 0, 0.18), 0 10px 28px -8px rgba(40, 20, 0, 0.45);
+}
+.bar > * + * { margin-left: 16px; padding-left: 16px; position: relative; }
+.bar > * + *::before {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 1px; height: 16px; margin-top: -8px;
+  background: rgba(13, 77, 62, 0.22);
+}
+.bar__status { display: flex; align-items: center; gap: 9px; font-weight: 700; }
+.dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--shut);
+  box-shadow: 0 0 0 3px rgba(200, 50, 58, 0.18);
+}
+.is-open .dot { background: var(--open); box-shadow: 0 0 0 3px rgba(46, 158, 107, 0.2); }
+.bar__hours, .bar__where { font-weight: 500; }
+.bar__social { display: flex; align-items: center; }
+.bar__social a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 44px; border-radius: 19px;
+  transition: background-color 160ms ease, transform 140ms var(--ease-out);
+}
+.bar__social a:active { transform: scale(0.92); }
+.bar__map, .bar__skip { text-decoration: none; }
+.bar .bar__map {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 15px; border-radius: 17px;
+  background: var(--green); color: var(--paper);
+  transition: background-color 160ms ease, transform 140ms var(--ease-out);
+}
+.bar .bar__map::before { display: none; }
+.bar .bar__skip {
+  margin-left: 6px; padding: 0 14px 0 12px; height: 34px;
+  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: 17px; font-weight: 600;
+  transition: opacity 200ms ease, background-color 160ms ease, transform 140ms var(--ease-out);
+}
+.bar .bar__skip::before { display: none; }
+.bar__map:active, .bar__skip:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .bar .bar__map:hover { background: var(--green-deep); }
+  .bar .bar__skip:hover { background: rgba(13, 77, 62, 0.09); }
+}
+.bar.is-past .bar__skip { display: none; }
+
+/* ───────────── 1 · the intro: one pinned stage ───────────── */
+.intro {
+  position: relative;
+  height: calc(var(--vh) + var(--track));
+  background: var(--timber);
+}
+.stage {
+  position: sticky; top: 0;
+  height: var(--vh); width: 100%;
+  overflow: hidden;
+  background: var(--timber);       /* never black: if a picture is ever late, the counter's own colour shows */
+  contain: layout paint;
+}
+.plate, .film, .still {
+  position: absolute; left: 0; top: 0;
+  /* left/top/width/height set by script.js: the frame's place on this screen */
+  object-fit: fill;
+  transform-origin: 0 0;
+}
+.plate { visibility: hidden; }
+.film { background: none; }
+/* where the frame does not reach the top and bottom of the screen, its edges melt into the taller plate */
+.is-tall .film, .is-tall .still {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fe, 3.5%), #000 calc(100% - var(--fe, 3.5%)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fe, 3.5%), #000 calc(100% - var(--fe, 3.5%)), transparent 100%);
+}
+
+/* the roller shutter */
+.shutter {
+  position: absolute; overflow: hidden;
+  background: var(--shutter);
+  /* left/top/width/height set by script.js from the photo's window opening */
+}
+.shutter.is-moving { background: none; }
+
+.shutter__curtain { position: absolute; inset: 0; }
+.slat {
+  position: absolute; left: 0; right: 0;
+  overflow: hidden;
+  transform-origin: 50% 0;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.slat__face {
+  position: absolute; left: 0; width: 100%;
+  background: var(--shutter) url("images/shutter-lettered.jpg") 0 0 / 100% 100% no-repeat;
+  container-type: size;
+}
+.slat__shade {
+  position: absolute; inset: 0;
+  background: #06120e; opacity: 0;
+}
+.shutter__struts {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+/* scroll hint */
+.hint {
+  position: absolute; left: 50%; bottom: 30px;
+  transform: translateX(-50%);
+  padding: 10px 18px 10px 20px; border-radius: 20px;
+  background: rgba(20, 16, 10, 0.72);
+  color: var(--paper);
+  font: 600 14px/1 var(--text);
+  opacity: 0;
+  transition: opacity 500ms ease;
+  pointer-events: none;
+}
+.hint.is-on { opacity: 1; }
+.hint span { display: inline-block; margin-left: 4px; animation: nudge 1.8s var(--ease-in-out) infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+
+/* above the counter */
+.cam {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+.cam__img { width: 100%; height: 100%; }
+
+/* the pour: toast + cup as latte art (a generated edit of the same photo, revealed in code) */
+.foam {
+  position: absolute;
+  left: 18.179%; top: 20.826%;      /* crema circle in the photo */
+  width: 22.717%; aspect-ratio: 1;
+  visibility: hidden;
+}
+.foam.is-on { visibility: visible; }
+.foam__wobble { position: absolute; inset: 0; filter: url(#milk) blur(var(--soft, 0px)); }
+.foam.is-set .foam__wobble { filter: none; }
+.foam__milk {
+  position: absolute; inset: 0;
+  --r: 0%;
+  -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 calc(var(--r) - 30%), transparent var(--r));
+          mask-image: radial-gradient(circle closest-side at 50% 50%, #000 calc(var(--r) - 30%), transparent var(--r));
+}
+.foam.is-set .foam__milk { -webkit-mask-image: none; mask-image: none; }
+.foam__art { position: absolute; inset: 0; width: 100%; height: 100%; }   /* generated end state, crema disc only */
+.foam__blob {
+  position: absolute; inset: 14%; border-radius: 50%;
+  background: radial-gradient(circle closest-side, #fff8ea 0%, #f7ecd8 52%, rgba(244, 228, 200, 0.75) 72%, rgba(240, 220, 188, 0) 100%);
+  opacity: 0; transform: scale(0.05);
+  will-change: transform, opacity;
+}
+
+/* Tim's line, painted on the counter under the mug and the jaffle */
+.proof {
+  position: absolute;
+  left: calc(var(--mugx) - var(--endw) * 0.124);
+  top: calc(var(--mugy) + var(--endw) * 0.17);
+  width: max-content;
+  color: var(--green);
+  visibility: hidden;
+}
+.proof.is-on { visibility: visible; }
+.proof__line {
+  font-family: var(--display);
+  font-size: calc(var(--endw) * 0.0598);
+  line-height: 0.98; font-weight: 900;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.028em;
+  text-shadow: var(--title-shade);
+}
+.proof__row { display: block; will-change: transform, opacity; }
+/* the reviews: a slip of menu paper, so the orange stars and the link sit on something light */
+.proof__by {
+  position: absolute; right: 0; bottom: calc(var(--endw) * 0.006);
+  padding: 0.42em 0.75em 0.48em;
+  background: var(--noise), linear-gradient(135deg, #fbf6ea, #f1e9d8);
+  border-radius: 2px;
+  color: var(--green);
+  font: 600 max(15px, calc(var(--endw) * 0.0118))/1.3 var(--text);
+  letter-spacing: 0.005em;
+  rotate: -1.2deg;
+  box-shadow: 1px 1px 1px rgba(46, 22, 0, 0.35), 3px 5px 9px rgba(46, 22, 0, 0.26);
+  will-change: transform, opacity;
+}
+.proof__stars { color: var(--orange-big); letter-spacing: 0.08em; margin-right: 0.35em; }
+.proof__by a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+
+/* ───────────── the rest of the site, laid out along the same counter ─────────────
+   Small screens first (one column); the wide layout follows in one media query.
+   Headings are painted on the timber; everything small sits on paper or card. */
+.bench {
+  position: relative; z-index: 2;
+  /* on stacked screens it starts a little up the stage, see-through there, so its first piece peeks in at the end of the intro */
+  margin-top: calc(var(--peek, 0px) * -1);
+  padding-bottom: 84px;
+}
+.bench::before {
+  content: ""; position: absolute; left: 0; right: 0; top: var(--peek, 0px); bottom: 0; z-index: -1;
+  /* the photo the intro lands on carries on down, then its own lower planks (and their mirror) repeat */
+  background:
+    url("images/counter.webp") calc(var(--endx, 0px) * -1) calc((var(--vh) + var(--endoff)) * -1) / var(--endw) auto no-repeat,
+    url("images/wood-tile.webp") calc(var(--endx, 0px) * -1) calc(var(--tile-y, 0px) - var(--vh)) / var(--endw) auto repeat-y,
+    var(--timber);
+}
+
+.sec {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 36px;
+  padding: 88px 0 20px;
+}
+.sec__words { width: min(86vw, 600px); }
+.paint {
+  font-family: var(--display);
+  font-size: clamp(58px, 17.5vw, 116px);
+  line-height: 0.9; font-weight: 900;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.03em;
+  color: var(--green);
+  text-shadow: var(--title-shade);
+}
+.paint a { text-decoration: none; }
+
+/* a slip of menu paper for the one line that goes with a heading */
+.slip {
+  display: inline-block; max-width: 100%;
+  margin-top: 20px; padding: 0.5em 0.8em 0.56em;
+  background: var(--noise), linear-gradient(135deg, #fbf6ea, #f1e9d8);
+  border-radius: 2px;
+  color: var(--green);
+  font: 600 clamp(17px, 2.5vw, 20px)/1.3 var(--text);
+  text-wrap: balance;
+  transform: rotate(-1.2deg); transform-origin: 0 50%;
+  box-shadow: 1px 1px 1px rgba(46, 22, 0, 0.35), 3px 5px 9px rgba(46, 22, 0, 0.26);
+}
+.slip a { text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; white-space: nowrap; }
+.arr { display: inline-block; width: 0.78em; height: 0.78em; vertical-align: -0.04em; }
+.arr svg { display: block; width: 100%; height: 100%; }
+
+/* paper and card, lit from the upper left like the mug */
+.card, .loyalty, .print, .gingham {
+  box-shadow: 1px 2px 2px rgba(46, 22, 0, 0.42), 6px 10px 14px rgba(46, 22, 0, 0.3), 14px 24px 36px rgba(46, 22, 0, 0.16);
+}
+.card {
+  position: relative;
+  width: 24.4em; max-width: 88vw;
+  padding: 1.5em 1.45em 1.05em;
+  font: 600 clamp(17px, 2.5vw, 20px)/1.25 var(--text);
+  border-radius: 3px;
+  color: var(--green);
+}
+.card--paper { background: var(--noise), linear-gradient(135deg, #fbf6ea, #f1e9d8); }
+.card__tag {
+  margin: 0; padding-bottom: 0.5em;
+  font-family: var(--display); font-size: 1.9em; line-height: 0.95; font-weight: 900;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.025em;
+  color: var(--green);
+  border-bottom: 2px solid var(--green);
+}
+.rows li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.8em;
+  padding: 0.62em 0 0.66em;
+  border-bottom: 1px solid rgba(13, 77, 62, 0.24);
+}
+.rows li:last-child { border-bottom: 0; }
+.rows b {
+  flex: none;
+  font-family: var(--display); font-size: 1.3em; line-height: 1; font-weight: 800;
+  font-variation-settings: "opsz" 36, "SOFT" 100, "WONK" 1;
+  color: var(--orange-text);
+}
+.rows .rows__combo:not(.rows__combo ~ .rows__combo) { border-top: 2px solid var(--green); margin-top: -1px; }
+.rows__combo span { font-weight: 700; }
+
+/* 2 · jaffles: the print on a sheet of the red gingham paper, the classics on menu paper */
+.jaf { padding-top: 0; }
+.jaf__photo { position: relative; order: -1; width: min(86vw, 600px); margin: 30px 0 0; }
+.gingham {
+  position: absolute; inset: -4.5% -4% -5.5% -4.5%;
+  background-color: #f7f0e6;
+  background-image:
+    linear-gradient(90deg, rgba(200, 28, 40, 0.56) 50%, transparent 50%),
+    linear-gradient(rgba(200, 28, 40, 0.56) 50%, transparent 50%);
+  background-size: 7.2% 9.6%;
+  transform: rotate(-3.4deg);
+}
+.print {
+  position: relative; display: block;
+  padding: 2.4%;
+  background: #fdfbf5;
+  transform: rotate(1.5deg);
+}
+.print__img { width: 100%; height: auto; }
+.jaf__menu { transform: rotate(-1.2deg); }
+
+/* 3 · coffee: the menu on paper, the loyalty card, a few beans */
+.cof__menu { transform: rotate(0.9deg); }
+.rows__dog b { font-style: normal; }
+.loyalty {
+  position: relative;
+  width: 21.6em; max-width: 90vw;
+  padding: 1.2em 1.25em 0.85em;
+  font: 600 clamp(15px, 4.3vw, 22px)/1.2 var(--text);
+  background: var(--noise), linear-gradient(135deg, #f7edd9, #ecdfc6);
+  border-radius: 0.8em;
+  color: var(--green);
+  transform: rotate(-2.6deg);
+  transition: transform 300ms var(--ease-out);
+}
+.loyalty__line {
+  font-family: var(--display); font-size: 1.52em; line-height: 1; font-weight: 900;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.02em;
+}
+.stamps { display: flex; align-items: center; justify-content: space-between; margin-top: 0.95em; }
+.stamps li { position: relative; width: 2.2em; height: 2.2em; flex: none; }
+/* each slot is a button: tap to stamp. The hit area is 46px whatever the card's size */
+.slot {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; margin: 0; padding: 0;
+  border: 1.5px dashed rgba(13, 77, 62, 0.5); border-radius: 50%;
+  background: transparent;
+  font: inherit; color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms var(--ease-out), border-color 160ms ease, background-color 160ms ease;
+}
+.slot::after { content: ""; position: absolute; inset: calc((2.2em - 46px) / 2); border-radius: 50%; }
+.slot::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--green); opacity: 0; pointer-events: none; }
+/* the stamp: toast or cup, in colour, never quite straight */
+.slot img { width: 66%; height: auto; opacity: 0; transform: rotate(var(--rot, 0deg)); }
+.stamps li:nth-child(1) .slot { --rot: -9deg; }
+.stamps li:nth-child(2) .slot { --rot: 7deg; }
+.stamps li:nth-child(3) .slot { --rot: -3deg; }
+.stamps li:nth-child(4) .slot { --rot: 11deg; }
+.slot[aria-pressed="true"] { border-style: solid; border-color: var(--green); background: #fff; }
+.slot[aria-pressed="true"] img { opacity: 1; }
+.slot:active { transform: scale(0.88); }
+/* the next slot to tap: solid orange, a little thicker, with a faint beckoning ring */
+.slot.next { border: 2px solid var(--orange-text); }
+.slot.next::before { border-color: var(--orange-text); animation: beckon 2.2s ease-out infinite; }
+.slot:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+/* the 7th: toast-yellow "free", flipped to an orange FREE once the card is full */
+.stamps li.free {
+  display: flex; align-items: center; justify-content: center;
+  width: 2.75em; height: 2.75em;
+  border-radius: 50%;
+  background: var(--toast);
+  color: var(--green);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.free span { font-size: 0.82em; font-weight: 800; letter-spacing: 0.01em; }
+.loyalty__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1em; min-height: 44px; margin-top: 0.3em; }
+.loyalty__ask { font-size: max(14px, 0.84em); font-weight: 500; color: var(--crust); }
+.ask-won { display: none; font-family: var(--display); font-size: 1.18em; font-weight: 800; font-variation-settings: "opsz" 36, "SOFT" 100, "WONK" 1; color: var(--orange-ink); }
+.loyalty__hint, .loyalty__reset { font: 700 max(14px, 0.84em)/1 var(--text); color: var(--orange-ink); white-space: nowrap; }
+.loyalty__hint { display: none; pointer-events: none; }
+.loyalty.live .loyalty__hint { display: block; }
+.loyalty.live.won .loyalty__hint { display: none; }
+.loyalty__hint .arr { margin-left: 2px; animation: nudge-up 1.6s ease-in-out infinite; }
+.loyalty__reset {
+  display: none; min-height: 44px; margin: 0; padding: 0 2px; border: 0; background: none; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+  transition: opacity 160ms ease, transform 120ms var(--ease-out);
+}
+.loyalty__reset:active { transform: scale(0.96); opacity: 0.7; }
+.pops { position: absolute; right: 2.6em; top: 4.5em; width: 0; height: 0; pointer-events: none; }
+.pop { position: absolute; left: -0.75em; top: -0.8em; width: 1.5em; height: auto; opacity: 0; }
+/* full card */
+.loyalty.won .free { background: var(--orange-text); color: #fff; text-transform: uppercase; }
+.loyalty.won .free span { font-size: 0.72em; letter-spacing: 0.05em; }
+.loyalty.won .ask-idle { display: none; }
+.loyalty.won .ask-won { display: inline-block; }
+.loyalty.won .loyalty__reset { display: block; }
+.loyalty.live .slot { cursor: pointer; }
+.loyalty.live.won .slot, .loyalty.live .slot[aria-pressed="true"] { cursor: default; }
+.beans {
+  width: min(46vw, 250px); height: auto;
+  align-self: flex-end; margin: -20px 9vw -30px 0;
+  transform: rotate(-14deg);
+  filter: drop-shadow(3px 5px 4px rgba(46, 22, 0, 0.28));
+}
+
+/* 4 · dogs: one painted line, the dog on a coaster, "free." on a price tag */
+.dogs { gap: 26px; }
+.dogs__h {
+  width: min(92vw, 640px);
+  font-family: var(--display);
+  font-size: clamp(58px, 17.5vw, 116px);
+  line-height: 1; font-weight: 900;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: var(--green);
+}
+.dogs__a { display: block; font-size: 1em; line-height: 1; margin-bottom: 0.12em; }
+.coaster {
+  display: inline-block; vertical-align: middle;
+  width: 2.3em; height: 2.3em; margin-right: 0.12em;
+  border: 0.075em solid #f8f2e6; border-radius: 50%;
+  overflow: hidden;
+  background: #f8f2e6;
+  box-shadow: 1px 2px 2px rgba(46, 22, 0, 0.42), 6px 10px 14px rgba(46, 22, 0, 0.3), 14px 24px 36px rgba(46, 22, 0, 0.16);
+}
+.coaster img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; transform: scale(1.22); transform-origin: 56% 36%; }
+.dogs__free {
+  display: inline-block; vertical-align: middle;
+  padding: 0.06em 0.2em 0.16em;
+  background: var(--noise), linear-gradient(135deg, #fbf6ea, #f1e9d8);
+  border-radius: 0.05em;
+  color: var(--orange-big);
+  transform: rotate(4deg); transform-origin: 10% 85%;
+  box-shadow: 1px 2px 2px rgba(46, 22, 0, 0.4), 5px 8px 14px rgba(46, 22, 0, 0.28);
+}
+.dogs .slip { max-width: 86vw; margin-top: 6px; transform-origin: 50% 50%; }
+
+/* 5 · instagram: four prints dropped on the counter */
+.gram__h { font-size: clamp(34px, 10.6vw, 80px); line-height: 1; }
+.prints {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px 14px;
+  width: min(88vw, 520px);
+}
+.prints li { transform: rotate(var(--tilt, 0deg)) translate(var(--px, 0), var(--py, 0)); }
+.prints li:nth-child(1) { --tilt: -3.5deg; --px: 3px; }
+.prints li:nth-child(2) { --tilt: 2.6deg; --py: 12px; }
+.prints li:nth-child(3) { --tilt: 2deg; --px: 5px; }
+.prints li:nth-child(4) { --tilt: -4deg; --py: 10px; --px: -4px; }
+.prints a {
+  display: block; padding: 6% 6% 17%;
+  background: #fdfbf5;
+  box-shadow: 1px 2px 2px rgba(46, 22, 0, 0.42), 5px 9px 13px rgba(46, 22, 0, 0.3), 12px 20px 30px rgba(46, 22, 0, 0.15);
+  transition: transform 260ms var(--ease-out);
+}
+.prints img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--paper); }
+.prints .is-tee { object-position: 50% 30%; }
+.prints .is-jaf { object-position: 50% 42%; }
+.prints .is-reel { object-position: 50% 30%; }
+.prints a:active { transform: scale(0.97); }
+
+/* 6 · visit: the hours on paper, the street as a taped print */
+.come { padding-bottom: 0; }
+.come__card { padding-top: 0.9em; padding-bottom: 1.45em; transform: rotate(-0.8deg); }
+.hours li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.8em;
+  padding: 0.6em 0 0.64em;
+  border-bottom: 1px solid rgba(13, 77, 62, 0.24);
+  font-size: 1.06em;
+}
+.hours b {
+  font-family: var(--display); font-size: 1.3em; line-height: 1; font-weight: 800;
+  font-variation-settings: "opsz" 36, "SOFT" 100, "WONK" 1;
+}
+/* today's row gets an orange ink stamp */
+.hours li.today span::after {
+  content: "today";
+  display: inline-block; margin-left: 0.7em; padding: 0.22em 0.5em 0.26em;
+  border: 1.5px solid var(--orange-ink); border-radius: 3px;
+  color: var(--orange-ink);
+  font: 700 max(12px, 0.62em)/1 var(--text); letter-spacing: 0.07em; text-transform: uppercase;
+  vertical-align: 0.12em;
+  transform: rotate(-4deg); transform-origin: 0 60%;
+}
+.addr {
+  margin-top: 0.9em;
+  font-family: var(--display); font-size: 1.42em; line-height: 1.1; font-weight: 800;
+  font-variation-settings: "opsz" 36, "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.01em;
+}
+.addr span { display: block; margin-top: 0.3em; font: 500 max(16px, 0.68em)/1.3 var(--text); letter-spacing: 0; }
+.go {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  height: 3em; margin-top: 1.1em; padding: 0 1.4em;
+  border-radius: 1.5em;
+  background: var(--green); color: var(--paper);
+  font-weight: 700; text-decoration: none;
+  transition: background-color 160ms ease, transform 140ms var(--ease-out);
+}
+.go:active { transform: scale(0.97); }
+.go .arr, .slip .arr { transition: transform 200ms var(--ease-out); }
+.come__photo { position: relative; width: min(86vw, 600px); margin: 8px 0 0; }
+.come__photo .print { transform: rotate(1.8deg); }
+.tape {
+  position: absolute; left: 50%; top: -3.2%;
+  width: 19%; aspect-ratio: 3.2;
+  background: linear-gradient(rgba(247, 238, 214, 0.86), rgba(238, 226, 196, 0.86));
+  transform: translateX(-50%) rotate(-2.5deg);
+  box-shadow: 0 1px 2px rgba(46, 22, 0, 0.28);
+}
+
+/* ───────────── the front of the counter: the footer ───────────── */
+.front {
+  position: relative; z-index: 2;
+  background: #1d3a33 url("images/tiles.jpg") 50% 0 / cover no-repeat;
+  color: var(--paper);
+}
+.front::before { content: ""; position: absolute; inset: 0; background: rgba(9, 38, 31, 0.66); }
+.front__ledge {
+  position: relative; height: 1.5vw; min-height: 16px;
+  background: linear-gradient(#f3f0e8, #dedad0);
+  box-shadow: 0 0.5vw 0.9vw rgba(0, 0, 0, 0.45);
+}
+.front__in {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
+  padding: 56px 24px 0;
+  text-align: center;
+}
+.front__logo { width: 210px; height: auto; }
+.front__xoxo {
+  font-family: var(--display); font-style: italic; font-size: 44px; line-height: 1; font-weight: 600;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+}
+.front__links { display: flex; gap: 8px 28px; font: 700 17px/1 var(--text); }
+.front__links a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.front__pair { width: 150px; height: auto; margin-top: 6px; }
+
+/* the sharper wood only where the planks are drawn wider than the small tile holds */
+@media (orientation: landscape) and (min-width: 1700px), (orientation: landscape) and (min-width: 900px) and (min-resolution: 1.5dppx) {
+  .bench::before { background-image: url("images/counter.webp"), url("images/wood-tile-2560.webp"); }
+}
+
+/* ───────────── wide screens: two things side by side ───────────── */
+@media (min-width: 900px) and (orientation: landscape) {
+  .bench { --fs: max(16px, 1.38vw); padding-bottom: 7vw; }
+  .sec { display: grid; align-items: start; justify-items: start; gap: 0; padding: 7vw 8vw 2vw; }
+  .sec__words { width: auto; }
+  .paint, .dogs__h { font-size: 7.8vw; }
+  .slip { margin-top: 1.5vw; font-size: var(--fs); }
+  .card { font-size: var(--fs); max-width: none; }
+
+  .jaf { grid-template-columns: minmax(0, 1fr) 43vw; column-gap: 4vw; padding-top: 5vw; }
+  .jaf .sec__words { grid-column: 1; grid-row: 1; }
+  .jaf__menu { grid-column: 1; grid-row: 2; margin: 3.2vw 0 0 1vw; transform: rotate(-1.6deg); }
+  .jaf__photo { grid-column: 2; grid-row: 1 / span 2; order: 0; width: 43vw; margin: 2.4vw 0 0; align-self: center; }
+
+  .cof { grid-template-columns: auto minmax(0, 1fr); column-gap: 6vw; }
+  .cof__menu { grid-column: 1; grid-row: 1 / span 3; margin: 0.6vw 0 0 2vw; transform: rotate(1.5deg); }
+  .cof .sec__words { grid-column: 2; grid-row: 1; }
+  .loyalty { grid-column: 2; grid-row: 2; margin: 3.6vw 0 0 0.6vw; font-size: max(15px, 1.72vw); max-width: none; transform: rotate(-4deg); }
+  .beans { grid-column: 2; grid-row: 3; justify-self: end; align-self: auto; width: 17vw; margin: -1vw 0 -3vw 0; filter: drop-shadow(0.25vw 0.4vw 0.35vw rgba(46, 22, 0, 0.28)); }
+
+  .dogs { display: block; justify-items: normal; padding: 9vw 4vw 3vw; text-align: center; }
+  .dogs__h { width: auto; white-space: nowrap; }
+  .dogs__a { display: inline-block; vertical-align: middle; margin: 0 0.1em 0 0; }
+  .coaster { margin: 0 0.14em 0 0.06em; }
+  .dogs .slip { margin-top: 1.2vw; }
+
+  .gram { display: block; justify-items: normal; padding-top: 8vw; }
+  .gram__h { font-size: 7.8vw; line-height: 0.9; }
+  .prints { display: flex; justify-content: center; gap: 0; width: auto; margin-top: 3.6vw; }
+  .prints li { width: 19vw; margin: 0 0.5vw; }
+  .prints li:nth-child(1) { --tilt: -4deg; --px: 0.6vw; --py: 0.4vw; }
+  .prints li:nth-child(2) { --tilt: 2.4deg; --px: 0; --py: 1.6vw; }
+  .prints li:nth-child(3) { --tilt: -1.4deg; --px: 0; --py: -0.2vw; }
+  .prints li:nth-child(4) { --tilt: 4.6deg; --px: -0.5vw; --py: 1.3vw; }
+
+  .come { grid-template-columns: minmax(0, 1fr) 42vw; column-gap: 5vw; padding-top: 9vw; }
+  .come .sec__words { grid-column: 1; grid-row: 1; }
+  .come__card { grid-column: 1; grid-row: 2; margin: 2.8vw 0 0 1vw; transform: rotate(-1.4deg); }
+  .come__photo { grid-column: 2; grid-row: 1 / span 2; width: 42vw; margin: 1vw 0 0; align-self: center; }
+
+  .front__in { flex-direction: row; align-items: center; justify-content: space-between; gap: 4vw; padding: 4.6vw 8vw 0; text-align: left; }
+  .front__logo { width: max(190px, 15vw); margin-bottom: 4.6vw; }
+  .front__xoxo { font-size: max(44px, 4.6vw); margin-bottom: 4.6vw; }
+  .front__links { margin: 0 auto 4.6vw 0; font-size: max(17px, 1.2vw); }
+  .front__pair { width: max(150px, 12vw); margin: 0; align-self: flex-end; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .loyalty:hover { transform: rotate(-1.6deg) translateY(-3px); }
+  .slot.next:hover { background: rgba(255, 255, 255, 0.7); }
+  .loyalty__reset:hover { opacity: 0.7; }
+  .prints a:hover { transform: translateY(-6px) rotate(calc(var(--tilt, 0deg) * -0.5)); }
+  .go:hover { background: var(--green-deep); }
+  .go:hover .arr, .slip a:hover .arr { transform: translate(2px, -2px); }
+  .front__links a:hover { text-decoration-thickness: 2.5px; }
+  .bar__social a:hover { background: rgba(13, 77, 62, 0.09); }
+}
+
+/* ───────────── things arriving on the counter ─────────────
+   Everything is visible by default: script.js adds .r-wait only to [data-r] pieces that are below the fold
+   at load, then swaps it for .r-in as each one arrives. The animations only fill backwards, so once they
+   end the piece is back on its plain, resting styles. Hours, address and directions never wait. */
+.r-wait { opacity: 0; }
+.r-wait[data-r="today"], .r-wait[data-r="hop"] { opacity: 1; }
+.r-wait[data-r="today"] .today span::after { opacity: 0; }
+
+@keyframes fade { from { opacity: 0; } }
+/* headings: rolled on, left to right */
+@keyframes paint-in {
+  from { opacity: 0.3; clip-path: inset(-0.2em 100% -0.3em -0.1em); }
+  to   { opacity: 1; clip-path: inset(-0.2em -0.2em -0.3em -0.1em); }
+}
+.r-in[data-r="paint"] { animation: paint-in 720ms var(--ease-out) backwards; }
+/* the slip is slid out from under the heading */
+@keyframes slip-in { from { opacity: 0; translate: -18px 0; rotate: -3deg; } }
+.r-in[data-r="slip"] { animation: slip-in 440ms var(--ease-out) 200ms backwards; }
+/* a card is set down: it drops the last bit, slightly turned, and settles */
+@keyframes lay { from { opacity: 0; translate: 0 -24px; rotate: 2.4deg; scale: 1.045; } 55% { opacity: 1; } }
+.r-in[data-r="lay"] { animation: lay 540ms cubic-bezier(0.3, 1.25, 0.5, 1) 90ms backwards; }
+/* jaffles: the sheet and the print are slid across the counter */
+@keyframes slide-across { from { opacity: 0; translate: var(--sx, 0) var(--sy, 30px); rotate: var(--sr, 0deg); } 30% { opacity: 1; } }
+.r-in[data-r="slide"] { animation: slide-across 820ms var(--ease-out) backwards; }
+.r-in[data-r="slide"] .print { animation: slide-across 820ms var(--ease-out) 70ms backwards; --sy: 14px; --sx: 0; }
+/* coffee: the loyalty card is tossed down, then the fourth stamp is inked; the beans roll out last */
+@keyframes toss { from { opacity: 0; translate: -46px -10px; rotate: -9deg; } 55% { opacity: 1; } }
+.r-in[data-r="card"] { animation: toss 580ms cubic-bezier(0.2, 1.15, 0.4, 1) 200ms backwards; }
+@keyframes ink { from { opacity: 0; transform: scale(1.6) rotate(calc(var(--rot, 0deg) - 12deg)); } }
+.r-in[data-r="card"] .stamps li:nth-child(4) img { animation: ink 260ms var(--ease-out) 860ms backwards; }
+@keyframes scatter { from { opacity: 0; translate: -14px -8px; scale: 0.92; } }
+.r-in[data-r="scatter"] { animation: scatter 520ms var(--ease-out) 420ms backwards; }
+/* dogs: the coaster is spun onto the counter, the price tag flicked down after it */
+@keyframes coaster-in { from { opacity: 0; translate: -0.8em 0; rotate: -150deg; } 35% { opacity: 1; } }
+@keyframes tag-drop { from { opacity: 0; translate: 0 -0.22em; rotate: -12deg; scale: 1.12; } }
+@keyframes wag { 0%, 100% { rotate: 0deg; } 25% { rotate: -5deg; } 60% { rotate: 3.5deg; } 82% { rotate: -1.5deg; } }
+.r-in[data-r="dog"] .dogs__a { animation: paint-in 620ms var(--ease-out) backwards; }
+.r-in[data-r="dog"] .coaster { animation: coaster-in 820ms var(--ease-out) 80ms backwards; }
+.r-in[data-r="dog"] .dogs__free { animation: tag-drop 420ms cubic-bezier(0.3, 1.4, 0.5, 1) 460ms backwards, wag 620ms ease-in-out 980ms; }
+/* instagram: the prints are dealt one by one */
+@keyframes deal { from { opacity: 0; translate: 0 -30px; rotate: calc(var(--tilt, 3deg) * 2); scale: 1.07; } 55% { opacity: 1; } }
+.r-in[data-r="deal"] li { animation: deal 520ms cubic-bezier(0.3, 1.2, 0.5, 1) backwards; }
+.r-in[data-r="deal"] li:nth-child(2) { animation-delay: 85ms; }
+.r-in[data-r="deal"] li:nth-child(3) { animation-delay: 160ms; }
+.r-in[data-r="deal"] li:nth-child(4) { animation-delay: 225ms; }
+/* visit: the print drops and gets taped; on the card only the "today" stamp lands */
+.r-in[data-r="drop"] { animation: lay 500ms cubic-bezier(0.3, 1.2, 0.5, 1) backwards; }
+@keyframes tape-on { from { opacity: 0; scale: 1.35; } }
+.r-in[data-r="drop"] .tape { animation: tape-on 220ms var(--ease-out) 430ms backwards; }
+@keyframes land { from { opacity: 0; transform: scale(1.7) rotate(-16deg); } }
+.r-in[data-r="today"] .today span::after { animation: land 300ms var(--ease-out) 240ms backwards; }
+/* footer: the mascots hop once */
+@keyframes hop { 0%, 100% { translate: 0 0; } 30% { translate: 0 -16px; } 55% { translate: 0 0; } 75% { translate: 0 -6px; } }
+.r-in[data-r="hop"] { animation: hop 760ms ease-out 150ms; }
+
+/* stamping the card (script.js adds .hit to the slot, .won to the card) */
+@keyframes press { 0% { transform: scale(0.82); } 55% { transform: scale(1.07); } 100% { transform: scale(1); } }
+@keyframes spread { from { opacity: 0.5; transform: scale(0.7); } to { opacity: 0; transform: scale(1.75); } }
+@keyframes beckon { from { opacity: 0.5; transform: scale(1); } 60%, to { opacity: 0; transform: scale(1.5); } }
+@keyframes nudge-up { 50% { transform: translateY(-3px); } }
+@keyframes flip { from { transform: rotateY(-180deg) scale(0.8); } 60% { transform: rotateY(0deg) scale(1.2); } to { transform: none; } }
+@keyframes burst {
+  from { opacity: 1; transform: translate(0, 0) scale(0.3) rotate(0deg); }
+  65%  { opacity: 1; }
+  to   { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--pr)); }
+}
+@keyframes write { from { opacity: 0; transform: translateY(4px) rotate(-2deg); } }
+.slot.hit { animation: press 300ms var(--ease-out); }
+.slot.hit img { animation: ink 240ms var(--ease-out) backwards; }
+.slot.hit::before { animation: spread 420ms var(--ease-out); }
+.loyalty.won .free { animation: flip 520ms var(--ease-out); }
+.loyalty.won .ask-won { animation: write 320ms var(--ease-out) 260ms backwards; }
+.loyalty.won .loyalty__reset { animation: fade 300ms ease 700ms backwards; }
+.loyalty.won .pop { animation: burst 950ms var(--ease-out) 120ms both; }
+.pop:nth-child(1) { --dx: -5.2em; --dy: -2.6em; --pr: -40deg; }
+.pop:nth-child(2) { --dx: -3.4em; --dy: -4.8em; --pr: 30deg; }
+.pop:nth-child(3) { --dx: -1.4em; --dy: -5.8em; --pr: -18deg; }
+.pop:nth-child(4) { --dx: 0.6em; --dy: -5.2em; --pr: 24deg; animation-delay: 160ms; }
+.pop:nth-child(5) { --dx: 2.2em; --dy: -3.6em; --pr: 46deg; }
+.pop:nth-child(6) { --dx: 2.4em; --dy: -0.8em; --pr: -30deg; animation-delay: 180ms; }
+.pop:nth-child(7) { --dx: -4.4em; --dy: 0.4em; --pr: 20deg; animation-delay: 150ms; }
+.pop:nth-child(8) { --dx: 1.4em; --dy: 2.2em; --pr: -50deg; animation-delay: 200ms; }
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .r-in[data-r="slide"] { --sx: 5vw; --sy: 0px; --sr: 2.5deg; }
+}
+
+/* ───────────── static / reduced motion: the end state, no film ───────────── */
+.is-static { --track: 0px; }
+.is-static .plate, .is-static .film, .is-static .still, .is-static .shutter, .is-static .hint, .is-static .bar__skip { display: none; }
+.is-static .stage { background: var(--timber); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hint span, .loyalty__hint .arr { animation: none; }
+  .r-in[data-r], .r-in[data-r] *, .r-in[data-r] *::after { animation: none !important; }
+  .slot.next::before { animation: none; opacity: 0; }
+  .slot.hit, .slot.hit img, .slot.hit::before, .loyalty.won .free, .loyalty.won .ask-won, .loyalty.won .pop { animation: none; }
+  .loyalty, .slot, .prints a, .go, .go .arr, .slip .arr { transition: none; }
+}
+
+/* ───────────── narrower screens ─────────────
+   The framing itself follows the screen's shape in script.js (no breakpoint). These rules only re-flow
+   what sits on top of the intro: the bar and Tim's line. */
+@media (max-width: 960px) { .bar__where { display: none; } }
+@media (max-width: 700px) {
+  .bar { top: 12px; height: 44px; padding: 0 6px 0 16px; font-size: 15px; max-width: calc(100vw - 12px); }
+  .bar > * + * { margin-left: 10px; padding-left: 10px; }
+  .bar__status { min-width: 0; }
+  .bar__status [data-status-text] { overflow: hidden; text-overflow: ellipsis; }
+  .bar__hours, .bar .bar__map { display: none; }
+  .bar .bar__skip { margin-left: 2px; padding: 0 10px 0 8px; }
+  .bar.is-past .bar__map { display: inline-flex; margin-left: 6px; padding: 0 13px; }
+  .hint { bottom: 22px; font-size: 15px; }
+}
+@media (max-width: 420px) {
+  .bar { font-size: 14px; padding-left: 13px; }
+  .bar__status { gap: 7px; }
+  .bar > * + * { margin-left: 7px; padding-left: 7px; }
+  .bar__social a { width: 34px; }
+}
+
+/* plain counter around the photo, and on under the cards */
+.is-fill .stage, .is-fill.is-static .stage {
+  background:
+    url("images/wood-top.webp") calc(var(--endx, 0px) * -1) var(--top-y) / var(--endw) auto no-repeat,
+    url("images/wood-tile.webp") calc(var(--endx, 0px) * -1) var(--tile-y) / var(--endw) auto repeat-y,
+    var(--timber);
+}
+.is-fill .cam__img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--f0), #000 var(--f1), transparent var(--f2));
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--f0), #000 var(--f1), transparent var(--f2));
+}
+
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .proof { left: calc(var(--mugx) - var(--endw) * 0.124); top: calc(var(--mugy) + var(--endw) * 0.165); }
+  .proof__line { font-size: calc(var(--endw) * 0.088); line-height: 0.98; }
+  .proof__bit { display: block; }
+  .proof__by { position: static; display: inline-block; margin-top: calc(var(--endw) * 0.034); font-size: max(15px, calc(var(--endw) * 0.021)); }
+}
+
+/* a phone on its side: Tim's line on one row under the mug, so it and the stars stay on screen */
+@media (max-height: 479px) and (orientation: landscape) {
+  .proof { top: calc(var(--mugy) + var(--endw) * 0.142); }
+  .proof__line { font-size: calc(var(--endw) * 0.034); white-space: nowrap; }
+  .proof__row, .proof__bit { display: inline; }
+  .proof__by { position: static; display: inline-block; margin-top: 8px; font-size: 13px; padding: 0.3em 0.7em 0.36em; }
+  .jaf { padding-top: 36px; }
+}
