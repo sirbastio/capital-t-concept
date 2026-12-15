@@ -75,7 +75,9 @@ a { color: inherit; }
 /* ───────────── the bar: status, hours, where ───────────── */
 .bar {
   position: fixed; z-index: 50;
-  top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%;
+  /* on a notched phone it sits a clear gap below the status bar: any closer and iPhone Safari treats it as a
+     header and paints its status and address bars solid instead of letting the page show through */
+  top: calc(16px + env(safe-area-inset-top, 0px) + min(20px, env(safe-area-inset-top, 0px))); left: 50%;
   transform: translateX(-50%);
   display: flex; align-items: center;
   height: 46px; padding: 0 6px 0 18px;
@@ -140,7 +142,9 @@ a { color: inherit; }
   position: sticky; top: 0;
   height: var(--vh); width: 100%;
   overflow: hidden;
-  background: var(--timber);       /* never black: if a picture is ever late, the counter's own colour shows */
+  /* no colour of its own: Safari copies a pinned layer's colour into the phone's status and address bars.
+     The .intro behind it is timber, so a late picture still never shows black. */
+  background: transparent;
   contain: layout paint;
 }
 .plate, .film, .still {
@@ -769,7 +773,7 @@ a { color: inherit; }
    what sits on top of the intro: the bar and Tim's line. */
 @media (max-width: 960px) { .bar__where { display: none; } }
 @media (max-width: 700px) {
-  .bar { top: calc(12px + env(safe-area-inset-top, 0px)); height: 44px; padding: 0 6px 0 16px; font-size: 15px; max-width: calc(100vw - 12px); }
+  .bar { top: calc(12px + env(safe-area-inset-top, 0px) + min(24px, env(safe-area-inset-top, 0px))); height: 44px; padding: 0 6px 0 16px; font-size: 15px; max-width: calc(100vw - 12px); }
   .bar > * + * { margin-left: 10px; padding-left: 10px; }
   .bar__status { min-width: 0; }
   .bar__status [data-status-text] { overflow: hidden; text-overflow: ellipsis; }
@@ -789,8 +793,8 @@ a { color: inherit; }
 .is-fill .stage, .is-fill.is-static .stage {
   background:
     url("images/wood-top.webp") calc(var(--endx, 0px) * -1) var(--top-y) / var(--endw) auto no-repeat,
-    url("images/wood-tile.webp") calc(var(--endx, 0px) * -1) var(--tile-y) / var(--endw) auto repeat-y,
-    var(--timber);
+    url("images/wood-tile.webp") calc(var(--endx, 0px) * -1) var(--tile-y) / var(--endw) auto repeat-y;
+  background-color: transparent;
 }
 .is-fill .cam__img {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--f0), #000 var(--f1), transparent var(--f2));
@@ -812,3 +816,9 @@ a { color: inherit; }
   .proof__by { position: static; display: inline-block; margin-top: 8px; font-size: 13px; padding: 0.3em 0.7em 0.36em; }
   .jaf { padding-top: 36px; }
 }
+
+
+
+
+
+
