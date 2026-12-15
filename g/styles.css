@@ -225,7 +225,7 @@ a { color: inherit; }
   .walker { left: 32.6%; }
 }
 
-/* ───────── jaffles: heading, Instagram line, photo edge to edge ───────── */
+/* ───────── jaffles: heading, Instagram line, photo ───────── */
 .jaffles { display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--sec) var(--pad); }
 .jaf { display: contents; }
 .jaf-new { order: 1; margin-top: 14px; font-size: var(--body); line-height: 1.38; font-weight: 450; }
@@ -234,20 +234,19 @@ a { color: inherit; }
 .arr { display: inline-block; vertical-align: -0.08em; }
 .arr svg { display: block; width: 0.78em; height: 0.78em; }
 .arr--up svg { width: 0.85em; height: 0.85em; }
-.jaf-photo { order: 2; width: calc(100% + var(--pad) * 2); max-width: none; height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin: 22px calc(var(--pad) * -1) 0; }
+.jaf-photo { order: 2; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin-top: 24px; border-radius: var(--r); }
 
 @container page (min-width: 560px) { .jaf-photo { aspect-ratio: 1 / 1; object-position: 50% 78%; } }
 @container page (min-width: 860px) {
   .jaffles {
-    grid-template-columns: minmax(0, 1fr) calc(var(--u) * 46); column-gap: calc(var(--u) * 3); align-items: center;
-    padding: calc(var(--u) * 7.78) 0 calc(var(--u) * 7.78) calc(var(--u) * 5.55);
+    grid-template-columns: minmax(0, 1fr) calc(var(--u) * 43); column-gap: calc(var(--u) * 3); align-items: center;
+    padding: calc(var(--u) * 7.78) calc(var(--u) * 4.44) calc(var(--u) * 7.78) calc(var(--u) * 5.55);
   }
   .jaf { display: flex; flex-direction: column; }
   .jaf h2 { font-size: calc(var(--u) * 11.6); }
   .jaf-new { margin-top: calc(var(--u) * 2.36); font-size: clamp(18px, calc(var(--u) * 1.667), 24px); }
   .jaf-new a { display: inline; padding: 0; }
-  /* bleeds off the right edge of the page, also when the page is wider than 1440 */
-  .jaf-photo { --sx: 56px; --sy: 0px; order: 0; aspect-ratio: auto; height: calc(var(--u) * 48); object-position: 50% 78%; --bleed: max(0px, (100cqi - 1440px) / 2); width: calc(100% + var(--bleed)); margin: 0 calc(var(--bleed) * -1) 0 0; border-radius: var(--r) 0 0 var(--r); }
+  .jaf-photo { --sx: 56px; --sy: 0px; order: 0; aspect-ratio: auto; height: calc(var(--u) * 46); object-position: 50% 78%; margin-top: 0; }
 }
 
 /* ───────── coffee ───────── */
@@ -472,7 +471,7 @@ a { color: inherit; }
 .r-in[data-r="set"] { animation: set-in 650ms var(--ease-out) backwards; }
 .r-in[data-r="fade"] { animation: fade 450ms ease-out 140ms backwards; }
 
-/* jaffle photo slides in from the edge it bleeds off (from below when stacked) */
+/* jaffle photo slides in from the right (from below when stacked) */
 @keyframes slide-in { from { opacity: 0; transform: translate(var(--sx, 0px), var(--sy, 26px)); } }
 .r-in[data-r="slide"] { animation: slide-in 750ms var(--ease-out) 60ms backwards; }
 
