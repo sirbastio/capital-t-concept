@@ -12,7 +12,7 @@
 <!-- the two fonts are fetched early; not when the page is opened from disk, where a preload is refused -->
 <script>if (location.protocol !== 'file:') for (const f of ['fraunces-latin-soft-wonk', 'hanken-grotesk-latin']) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = ''; l.href = 'fonts/' + f + '.woff2'; document.head.appendChild(l); }</script>
 <link rel="preload" as="image" href="images/shutter-lettered.jpg">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -205,6 +205,6 @@
   </filter>
 </svg>
 
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
