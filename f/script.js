@@ -82,6 +82,7 @@
   const BEATS = { awning: 900, roll: 700, move: 2800, pour: 1000, pull: 800, hold: 260 };
   const TRACK = {}, AT = {};                            // this screen's tracks, and where each beat starts
   let TOTAL = 0;
+  let PRE = 0;      // phones: px of page above the intro, so the scene can reach under the status bar at rest
   function tracks(vw) {
     const k = Math.min(1, Math.max(0.5, 0.5 + 0.5 * (vw - 390) / 1050));
     TOTAL = 0;
@@ -119,6 +120,8 @@
     tracks(vw);
     root.style.setProperty('--vh', vh + 'px');
     root.style.setProperty('--track', (STATIC ? 0 : TOTAL) + 'px');
+    PRE = holdMQ.matches && !STATIC ? EXT : 0;
+    root.style.setProperty('--pre', PRE + 'px');
 
     // Framing follows the screen's shape. Wide screens: the frame covers the stage, as a film does.
     // Narrower than the window needs: the frame shrinks until the whole window fits the width,
@@ -322,7 +325,7 @@
 
   function render() {
     ticking = true;
-    const y = STATIC ? TOTAL : Math.max(0, window.scrollY);
+    const y = STATIC ? TOTAL : Math.max(0, window.scrollY - PRE);
     // ease toward the scroll position so wheel steps don't stutter the picture
     sy += (y - sy) * (STATIC ? 1 : 0.2);
     if (Math.abs(y - sy) < 0.4) sy = y;
@@ -512,7 +515,9 @@
   } else {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     buildRoll();
-    sy = Math.max(0, window.scrollY);
+    // start just past the strip above the intro, so the street already runs under the status bar
+    if (PRE && window.scrollY < PRE) window.scrollTo(0, PRE);
+    sy = Math.max(0, window.scrollY - PRE);
     loadFilm();
     warmCam();
     // the hint waits for the first picture
@@ -522,8 +527,8 @@
     window.addEventListener('scroll', kick, { passive: true });
     // past the intro (phones unpin the bar there, see styles.css)
     const past = () => {
-      root.classList.toggle('is-beyond', window.scrollY > TOTAL);
-      root.classList.toggle('is-gone', window.scrollY > TOTAL + window.innerHeight);
+      root.classList.toggle('is-beyond', window.scrollY > PRE + TOTAL);
+      root.classList.toggle('is-gone', window.scrollY > PRE + TOTAL + window.innerHeight);
     };
     window.addEventListener('scroll', past, { passive: true }); past();
     // iOS will not show seeks on a video that has never played: play and pause it once on the first touch
@@ -542,7 +547,7 @@
 
   $('[data-skip]').addEventListener('click', (ev) => {
     ev.preventDefault();
-    window.scrollTo({ top: TOTAL, behavior: 'instant' });
+    window.scrollTo({ top: PRE + TOTAL, behavior: 'instant' });
     sy = TOTAL;
     kick();
   });

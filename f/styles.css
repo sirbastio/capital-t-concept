@@ -824,15 +824,18 @@ a { color: inherit; }
    speed, through the intro: they look held in place, and the street runs behind Safari's bars. */
 @supports (animation-timeline: scroll()) {
   @media (max-width: 899px) {
+    /* a strip of page above the intro: the page opens scrolled past it (script.js), with the scene reaching
+       up over it, so the street runs under the status bar from the start */
+    .intro { margin-top: var(--pre, 0px); }
     .stage {
       position: absolute; top: 0; left: 0;
       /* the scene reaches under Safari's bars (script.js sizes it to): clip it there, not at the screen's edge */
       overflow: visible; contain: layout; clip-path: inset(calc(-1 * var(--ext, 0px)) 0);
-      animation: hold linear both; animation-timeline: scroll(root); animation-range: 0px var(--track);
+      animation: hold linear both; animation-timeline: scroll(root); animation-range: var(--pre, 0px) calc(var(--pre, 0px) + var(--track));
     }
     .bar {
-      position: absolute;
-      animation: hold linear both; animation-timeline: scroll(root); animation-range: 0px var(--track);
+      position: absolute; top: calc(var(--pre, 0px) + 12px + env(safe-area-inset-top, 0px));
+      animation: hold linear both; animation-timeline: scroll(root); animation-range: var(--pre, 0px) calc(var(--pre, 0px) + var(--track));
     }
     /* the counter at the end of the intro carries on under Safari's bars too */
     .is-fill .stage::before {
